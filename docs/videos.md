@@ -33,3 +33,9 @@ arxives-film film/film.json --out film.mp4
 ![A moment of the sample film](images/film.jpg)
 
 Recordings and films contain photos and texts of the archive. Those of a private archive are private.
+
+## The films in this repository
+
+`docs/videos/` holds sixteen films of real puzzles and attempts, recorded during training on our archive
+and picked by hand. They show some of its photos and texts as a demonstration, with permission. The raw
+data is not shared: do not extract photos or texts from the films to build a data set.

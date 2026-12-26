@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nav-arxives: a small model that finds its way through a photo archive</title>
+<meta name="description" content="A 4-billion-parameter vision-language model that answers questions about a photo by using a photo archive.">
+<link rel="stylesheet" href="docs/page.css">
+</head>
+<body>
+<header>
+<nav><b>nav-arxives</b><a href="#films">Films</a><a href="#how">How it works</a><a href="#results">Results</a><a href="#try">Try it</a><a href="https://github.com/EauDeData/nav-arxives">Code</a></nav>
+<h1>A small model that finds its way through a photo archive</h1>
+<p class=intro>It gets a photo and a question. It looks for similar photos, opens pages, follows the links between people, places and films, and answers. A second model invents the puzzles it learns from.</p>
+</header>
+<main>
+<section><article class="film lead">
+<video controls muted playsinline preload="none" width="1920" height="1080" poster="docs/videos/posters/10_bardot_senso.jpg" aria-label="From Brigitte Bardot to Visconti"><source src="docs/videos/10_bardot_senso.mp4" type="video/mp4"></video>
+<div><h2>From Brigitte Bardot to Visconti</h2>
+<p class=question>Find a notable work of the director of a notable work of someone influenced by the subject of this photo.</p>
+<ol class=chain><li>Brigitte Bardot</li><li>Alain Delon</li><li>Rocco and His Brothers</li><li>Luchino Visconti</li><li>Senso</li></ol>
+<p class=result><b class="ok">Right.</b> Solved in 8 of 8 attempts. It opens the wrong film first, then recovers.</p></div>
+</article></section>
+
+<section id="how"><h2>How it works</h2>
+<div class=how>
+<div class=maker><h3>The proposer invents a puzzle</h3><p>It starts at a photo and walks from entry to entry in the archive’s graph. The place where it stops is the answer. It earns most when about half of the attempts solve its puzzle.</p></div>
+<div class=bot><h3>The navigator tries eight times</h3><p>It sees only the photo and the question. In at most eight actions it can look for similar photos, search, open pages, find two entries together, compare candidates, read the text in the photo, and answer.</p></div>
+<div class=learn><h3>The better attempts teach</h3><p>Reinforcement learning (GRPO) strengthens what the better attempts did. Both models are LoRA adapters on Qwen3-VL-4B. The archive searches its photos with CLIP.</p></div>
+</div></section>
+
+<section id="results"><h2>Results</h2>
+<div class=results>
+<figure><figcaption><h3>What does this photo show?</h3><p>Who, where, when, or which article. 2,262 validation questions.</p></figcaption><dl class=bars><div class=""><dt>CLIP</dt><dd><i style="width:60.6%"></i><span>30.3%</span></dd></div><div class=""><dt>Fine-tuned CLIP</dt><dd><i style="width:67.0%"></i><span>33.5%</span></dd></div><div class="ours"><dt>Navigator, earlier version</dt><dd><i style="width:73.4%"></i><span>36.7%</span></dd></div></dl>
+<p class=note>+3.2 points over fine-tuned CLIP, 95% interval 1.4 to 5.0. One training run. The current navigator has not played this exam.</p></figure>
+<figure><figcaption><h3>Follow two or three links</h3><p>Puzzles like those in the films. 145 practice questions.</p></figcaption><dl class=bars><div class=""><dt>Fine-tuned CLIP</dt><dd><i style="width:1.4%"></i><span>0.7%</span></dd></div><div class=""><dt>Fine-tuned CLIP, told the steps</dt><dd><i style="width:44.2%"></i><span>22.1%</span></dd></div><div class="ours"><dt>Navigator</dt><dd><i style="width:63.4%"></i><span>31.7%</span></dd></div></dl>
+<p class=note>The exam is small: 24 to 39% for the navigator (95%). It gets 39% with two steps and 16% with three.</p></figure>
+</div>
+<p>The test questions are sealed: no system has played them. <a href="https://github.com/EauDeData/nav-arxives/blob/main/docs/results.md">All results and their limits</a></p></section>
+
+<section id="films"><h2>Sixteen films</h2>
+<p class=lede>Each film shows a puzzle being made and then one real attempt to solve it. They were recorded during training and picked by hand for variety, failures included, so they are not a measure of how often it is right.</p>
+<div class=grid><article class="film">
+<video controls muted playsinline preload="none" width="1920" height="1080" poster="docs/videos/posters/01_elvis_jackie.jpg" aria-label="From Elvis to Jackie Kennedy"><source src="docs/videos/01_elvis_jackie.mp4" type="video/mp4"></video>
+<div><h3>From Elvis to Jackie Kennedy</h3>
+<p class=question>Find the place of death of the spouse of the founder of an award received by the subject of this photo.</p>
+<ol class=chain><li>Elvis Presley</li><li>Presidential Medal of Freedom</li><li>John F. Kennedy</li><li>Jacqueline Kennedy Onassis</li><li>New York City</li></ol>
+<p class=result><b class="ok">Right.</b> Solved in 7 of 8 attempts. </p></div>
+</article><article class="film">
+<video controls muted playsinline preload="none" width="1920" height="1080" poster="docs/videos/posters/09_pogba_isabey.jpg" aria-label="From a footballer to a painter"><source src="docs/videos/09_pogba_isabey.mp4" type="video/mp4"></video>
+<div><h3>From a footballer to a painter</h3>
+<p class=question>Find the father of a person who died in the birthplace of the subject of this photo.</p>
+<ol class=chain><li>Paul Pogba</li><li>Lagny-sur-Marne</li><li>Eugène Isabey</li><li>Jean-Baptiste Isabey</li></ol>
+<p class=result><b class="ok">Right.</b> Solved in 8 of 8 attempts. </p></div>
+</article><article class="film">
+<video controls muted playsinline preload="none" width="1920" height="1080" poster="docs/videos/posters/15_mazzini_sampdoria.jpg" aria-label="A revolutionary and a football club"><source src="docs/videos/15_mazzini_sampdoria.mp4" type="video/mp4"></video>
+<div><h3>A revolutionary and a football club</h3>
+<p class=question>Find an organisation with its headquarters in the headquarters of the place of study of the subject of this photo.</p>
+<ol class=chain><li>Giuseppe Mazzini</li><li>University of Genoa</li><li>Genoa</li><li>UC Sampdoria</li></ol>
+<p class=result><b class="ok">Right.</b> Solved in 8 of 8 attempts. Only this attempt began by describing the handwritten name on the photo.</p></div>
+</article><article class="film">
+<video controls muted playsinline preload="none" width="1920" height="1080" poster="docs/videos/posters/13_not_trotsky.jpg" aria-label="That is not Trotsky"><source src="docs/videos/13_not_trotsky.mp4" type="video/mp4"></video>
+<div><h3>That is not Trotsky</h3>
+<p class=question>Find the place seen most often in the photos of the place of death of the spouse of the subject of this photo.</p>
+<ol class=chain><li>Erich Mühsam</li><li>Zenzl Mühsam</li><li>Berlin</li><li>Berlín Est, Berlín</li></ol>
+<p class=result><b class="no">Wrong.</b> It said <b>Mexico City</b>. Solved in 0 of 8 attempts. All eight attempts took the German writer Erich Mühsam for Leon Trotsky.</p></div>
+</article><article class="film">
+<video controls muted playsinline preload="none" width="1920" height="1080" poster="docs/videos/posters/14_wrong_inventor.jpg" aria-label="Right city, wrong inventor"><source src="docs/videos/14_wrong_inventor.mp4" type="video/mp4"></video>
+<div><h3>Right city, wrong inventor</h3>
+<p class=question>Find the headquarters of a group the subject of this photo belonged to.</p>
+<ol class=chain><li>Leonardo Torres Quevedo</li><li>French Academy of Sciences</li><li>Paris</li></ol>
+<p class=result><b class="ok">Right.</b> Solved in 7 of 8 attempts. Lucky: all eight attempts took him for Alberto Santos-Dumont, and seven still said Paris.</p></div>
+</article><article class="film">
+<video controls muted playsinline preload="none" width="1920" height="1080" poster="docs/videos/posters/12_valli_horthy.jpg" aria-label="The admiral behind the film star"><source src="docs/videos/12_valli_horthy.mp4" type="video/mp4"></video>
+<div><h3>The admiral behind the film star</h3>
+<p class=question>Find the birthplace of a parent of a person born in the birthplace of the person in this photo.</p>
+<ol class=chain><li>Alida Valli</li><li>Pula</li><li>Miklós Horthy Jr.</li><li>Miklós Horthy</li><li>Kenderes</li></ol>
+<p class=result><b class="ok">Right.</b> Solved in 7 of 8 attempts. </p></div>
+</article><article class="film">
+<video controls muted playsinline preload="none" width="1920" height="1080" poster="docs/videos/posters/16_tango_film.jpg" aria-label="Three tango musicians at the movies"><source src="docs/videos/16_tango_film.mp4" type="video/mp4"></video>
+<div><h3>Three tango musicians at the movies</h3>
+<p class=question>Find the director of a film starring the person in this photo.</p>
+<ol class=chain><li>Roberto Fugazot</li><li>Only the Valiant, film 1940</li><li>Adelqui Migliar</li></ol>
+<p class=result><b class="ok">Right.</b> Solved in 8 of 8 attempts. </p></div>
+</article><article class="film">
+<video controls muted playsinline preload="none" width="1920" height="1080" poster="docs/videos/posters/11_grable_disney.jpg" aria-label="Betty Grable and the mouse house"><source src="docs/videos/11_grable_disney.mp4" type="video/mp4"></video>
+<div><h3>Betty Grable and the mouse house</h3>
+<p class=question>Find an organisation with its headquarters in the headquarters of the political party of the person in this photo.</p>
+<ol class=chain><li>Betty Grable</li><li>California Republican Party</li><li>Burbank, California</li><li>Walt Disney Animation Studios</li></ol>
+<p class=result><b class="ok">Right.</b> Solved in 5 of 8 attempts. The three failures all said International Monetary Fund.</p></div>
+</article><article class="film">
+<video controls muted playsinline preload="none" width="1920" height="1080" poster="docs/videos/posters/02_clara_schumann.jpg" aria-label="The teacher’s daughter"><source src="docs/videos/02_clara_schumann.mp4" type="video/mp4"></video>
+<div><h3>The teacher’s daughter</h3>
+<p class=question>Find the place of death of a child of a teacher of the subject of this photo.</p>
+<ol class=chain><li>Robert Schumann</li><li>Friedrich Wieck</li><li>Clara Schumann</li><li>Frankfurt</li></ol>
+<p class=result><b class="ok">Right.</b> Solved in 8 of 8 attempts. </p></div>
+</article><article class="film">
+<video controls muted playsinline preload="none" width="1920" height="1080" poster="docs/videos/posters/03_lennon_shakira.jpg" aria-label="From John Lennon to Shakira"><source src="docs/videos/03_lennon_shakira.mp4" type="video/mp4"></video>
+<div><h3>From John Lennon to Shakira</h3>
+<p class=question>Find the birthplace of someone influenced by the subject of this photo.</p>
+<ol class=chain><li>John Lennon</li><li>Shakira</li><li>Barranquilla</li></ol>
+<p class=result><b class="no">Wrong.</b> It said <b>Liverpool</b>. Solved in 0 of 8 attempts. Not quite fair: Lennon’s page shows only part of his facts, and Shakira was left out.</p></div>
+</article><article class="film">
+<video controls muted playsinline preload="none" width="1920" height="1080" poster="docs/videos/posters/05_renoir_pulitzer.jpg" aria-label="A Pulitzer for a painter"><source src="docs/videos/05_renoir_pulitzer.mp4" type="video/mp4"></video>
+<div><h3>A Pulitzer for a painter</h3>
+<p class=question>Find an award received by the creator of someone who influenced a notable work of the subject of this photo.</p>
+<ol class=chain><li>Pierre-Auguste Renoir</li><li>Bal du moulin de la Galette</li><li>The Embarkation for Cythera</li><li>Antoine Watteau</li><li>Prix de Rome</li></ol>
+<p class=result><b class="no">Wrong.</b> It said <b>Pulitzer Prize</b>. Solved in 1 of 8 attempts. The one success was luck: it also followed the wrong painters.</p></div>
+</article><article class="film">
+<video controls muted playsinline preload="none" width="1920" height="1080" poster="docs/videos/posters/07_bette_davis.jpg" aria-label="From Bette Davis to Washington"><source src="docs/videos/07_bette_davis.mp4" type="video/mp4"></video>
+<div><h3>From Bette Davis to Washington</h3>
+<p class=question>Find the headquarters of the political party of a person who died in the birthplace of the person in this photo.</p>
+<ol class=chain><li>Bette Davis</li><li>Lowell, Massachusetts</li><li>Thomas Talbot</li><li>Republican Party</li><li>Washington, D.C.</li></ol>
+<p class=result><b class="ok">Right.</b> Solved in 8 of 8 attempts. </p></div>
+</article><article class="film">
+<video controls muted playsinline preload="none" width="1920" height="1080" poster="docs/videos/posters/06_film_poster_college.jpg" aria-label="From a film poster to a college"><source src="docs/videos/06_film_poster_college.mp4" type="video/mp4"></video>
+<div><h3>From a film poster to a college</h3>
+<p class=question>Find an organisation with its headquarters in the place of death of the person in this photo.</p>
+<ol class=chain><li>William Holden</li><li>Santa Monica, California</li><li>Santa Monica College</li></ol>
+<p class=result><b class="ok">Right.</b> Solved in 8 of 8 attempts. </p></div>
+</article><article class="film">
+<video controls muted playsinline preload="none" width="1920" height="1080" poster="docs/videos/posters/04_gaudi_dragon.jpg" aria-label="The dragon in the park"><source src="docs/videos/04_gaudi_dragon.mp4" type="video/mp4"></video>
+<div><h3>The dragon in the park</h3>
+<p class=question>Find the place seen most often in the photos of a notable work of the person in this photo.</p>
+<ol class=chain><li>Antoni Gaudí</li><li>Casa Batlló</li><li>Barcelona</li></ol>
+<p class=result><b class="ok">Right.</b> Solved in 8 of 8 attempts. </p></div>
+</article><article class="film">
+<video controls muted playsinline preload="none" width="1920" height="1080" poster="docs/videos/posters/08_three_friends.jpg" aria-label="Three friends at the lake"><source src="docs/videos/08_three_friends.mp4" type="video/mp4"></video>
+<div><h3>Three friends at the lake</h3>
+<p class=question>Find the spouse of a person born in the place seen most often in the photos of the person in this photo.</p>
+<ol class=chain><li>Carme Quer Bruguet</li><li>Banyoles</li><li>Dolors Bramon</li><li>Ernest Lluch</li></ol>
+<p class=result><b class="ok">Right.</b> Solved in 5 of 8 attempts. </p></div>
+</article></div></section>
+
+<section id="try"><h2>Try it</h2>
+<p>The repository has a small public archive: 85 Wikidata entries, 72 photos and 8 questions. You can browse it by hand without a GPU.</p>
+<pre><code>pip install -e ".[archive,test]"
+scripts/demo.sh            # http://127.0.0.1:8790</code></pre>
+<p>To watch a model use it, connect any OpenAI-compatible endpoint. Type a request, choose a photo, press <b>Ask</b>.</p>
+<pre><code>scripts/serve_navigator.sh path/to/arxives-navigator-lora-4B</code></pre>
+<img src="docs/images/website.png" loading="lazy" alt="The website: the steps of the navigator on the left, the archive on the right">
+<p class=note>A real run of the navigator on the small archive. Photos: Wikimedia Commons, see <a href="https://github.com/EauDeData/nav-arxives/blob/main/mock_archive/ATTRIBUTION.md">sources</a>.</p></section>
+</main>
+<footer><p>Photos in the films belong to their archives and authors and appear here as part of the demonstration. The raw archive data and the model weights are not in the repository.</p></footer>
+<script>
+document.querySelectorAll('video').forEach(function (v) { v.addEventListener('play', function () {
+  document.querySelectorAll('video').forEach(function (o) { if (o !== v) o.pause(); }); }); });
+</script>
+</body>
+</html>

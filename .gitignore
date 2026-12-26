@@ -14,6 +14,7 @@ configs/web.yaml
 *.mp4
 *.log
 !mock_archive/vectors.pt
+!docs/videos/*.mp4
 .env
 # python
 __pycache__/

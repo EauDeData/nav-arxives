@@ -14,6 +14,9 @@ train them, the archive they work in, the benchmark, a website to use and watch 
 that films them. **Not included:** the weights, the training archive (its photos and descriptions
 are not ours to give), and the benchmark's question files.
 
+**[Project page](index.html) with [sixteen films](docs/videos)** of real puzzles and attempts. GitHub shows the page as code:
+clone the repository and open `index.html` in a browser.
+
 ![The website: the archive on the right, the steps on the left](docs/images/website.png)
 <sub>A real run of `arxives-navigator-lora-4B` on the mock archive, on a demo question made for it (not
 a benchmark result). It takes a detour and gets there with its last action. Photos: Wikimedia Commons,
@@ -120,6 +123,7 @@ src/arxives/
   tools/      averaging adapters
 configs/      paths, website, CLIP fine-tuning, training stages
 mock_archive/ public demo data with sources
+index.html    the project page, written by scripts/build_page.py; its films are in docs/videos/
 scripts/      demo, vLLM endpoint, building the mock archive
 docs/         method, data format, lineage, benchmark, results, website, videos, licences
 ```
