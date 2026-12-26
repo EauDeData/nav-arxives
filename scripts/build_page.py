@@ -116,11 +116,29 @@ def section(number: int, anchor: str, title: str, aside: str, content: str) -> s
 LEAD = FILMS[0]
 WRONG = sum(f[4] != f[3].split("|")[-1] for f in FILMS)
 
-HOW = """<div class="reqs">
-<div class="req"><span class="n mono">i.</span><h3>Propose</h3><p>One model starts at a photo and walks from entry to entry in the archive’s graph. Where it stops is the answer. It earns most when about half of the attempts solve its puzzle.</p></div>
-<div class="req"><span class="n mono">ii.</span><h3>Navigate</h3><p>The other sees only the photo and the question. In at most eight actions it can look for similar photos, search, open pages, find two entries together, compare candidates, read the text in the photo, and answer.</p></div>
-<div class="req"><span class="n mono">iii.</span><h3>Learn</h3><p>It tries every puzzle eight times, and reinforcement learning (GRPO) strengthens what the better attempts did. Both models are LoRA adapters on Qwen3-VL-4B; the archive searches its photos with CLIP.</p></div>
-</div>"""
+def figure() -> str:
+    """The loop between the two models, as a game: docs/game.js fills it from docs/game-data.js."""
+    share = [i / 40 for i in range(41)]
+    curve = " ".join(f"{10 + 280 * s:.1f},{96 - 80 * 4 * s * (1 - s):.1f}" for s in share)
+    return f"""<p class="duel-title">A rival that earns most when you beat it half the time.</p>
+<p class="lede">Play the proposer: pick a photo, follow links, ask. The answers are not staged. <em>The real navigator played all <span id="total">these</span> puzzles</em> beforehand, eight times each, in a small public archive. Can you find one that it solves exactly half the time?</p>
+<div class="photos" id="photos" role="group" aria-label="Pick a photo"></div>
+<figure class="duel">
+<div class="box a"><h3>Proposer</h3><p>That is you. Your walk is the puzzle, and its end is the answer.</p>
+<div class="stage"><img id="photo" src="mock_archive/images/003.jpg" alt=""><ol class="walk" id="walk"></ol></div>
+<p class="mono" id="menu-title">Follow a link</p><div class="menu" id="menu"></div>
+<div class="go"><button type="button" class="ask mono" id="ask">Ask the navigator →</button><button type="button" class="chip mono" id="undo">Step back</button></div></div>
+<div class="pass b"><span class="mono">The puzzle</span><p id="question"></p><i class="arrow"></i><span class="mono">Photo and question only</span></div>
+<div class="box c"><h3>Navigator</h3><p>Eight attempts, at most eight actions each. Open one to see what it did.</p><ol class="tries" id="tries"></ol>
+<p class="key mono"><i class="on"></i>page on your route <i class="off"></i>other action <i class="end"></i>answer</p></div>
+<div class="box d" id="lesson"><h3>Its lesson</h3><svg viewBox="0 0 300 110" aria-hidden="true"><line x1="0" x2="300" y1="55" y2="55"/><g id="bars"></g></svg><p id="lesson-text"></p></div>
+<div class="pass back e" aria-live="polite"><span class="mono">Solved</span><strong id="score">– / 8</strong><i class="arrow"></i><span class="mono">The verdict</span></div>
+<div class="box f" id="pay"><h3>Your pay <b id="pay-value">–</b></h3><svg viewBox="0 0 300 118" aria-hidden="true"><line x1="10" x2="290" y1="96" y2="96"/><polyline points="{curve}"/><line class="drop" id="drop" y2="96"/><circle id="dot" r="5"/><text x="10" y="113">0 / 8</text><text x="150" y="113" text-anchor="middle">4 / 8</text><text x="290" y="113" text-anchor="end">8 / 8</text></svg><p id="pay-text"></p><p class="mono best">Your best so far <b id="best">0.00</b> of 1</p></div>
+</figure>
+<div class="hero-cap mono"><span><b>Fig. 2</b> — The training loop. In training a puzzle must also be new and need the archive. <a href="{GITHUB}/blob/main/mock_archive/ATTRIBUTION.md">Photo sources ↗</a></span><span class="red">Both models learn, round after round</span></div>"""
+
+
+HOW = figure() + """<p class="lede after">Both models are LoRA adapters on Qwen3-VL-4B and learn by reinforcement learning (GRPO). The archive searches its photos with CLIP.</p>"""
 
 FILM_LIST = f"""<p class="lede">Each film shows a puzzle being made and then <em>one real attempt</em> to solve it. They were recorded during training and picked by hand for variety, failures included, so they do not measure how often the model is right.</p>
 <div class="filters"><button class="chip mono" data-show="all" aria-pressed="true">All</button><button class="chip mono" data-show="yes" aria-pressed="false">Right</button><button class="chip mono" data-show="no" aria-pressed="false">Wrong</button><span class="count mono" aria-live="polite"><b id="shown">{len(FILMS)}</b> / {len(FILMS)} retrieved</span></div>
@@ -179,6 +197,8 @@ PAGE = f"""<!DOCTYPE html>
 </main>
 <footer><div class="mark" aria-hidden="true"><span class="mk">Nav<span class="red">.</span>Arxives</span></div>
 <div class="foot mono"><span>Photos in the films belong to their archives and authors, shown as part of the demonstration.</span><a href="{GITHUB}">GitHub @EauDeData ↗</a></div></footer>
+<script src="docs/game-data.js"></script>
+<script src="docs/game.js"></script>
 <script>
 const videos = [...document.querySelectorAll('video')], chips = [...document.querySelectorAll('.chip')];
 videos.forEach(v => v.addEventListener('play', () => videos.forEach(o => o !== v && o.pause())));
