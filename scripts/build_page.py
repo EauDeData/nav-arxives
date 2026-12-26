@@ -1,4 +1,7 @@
-"""Writes the project page, index.html:  python scripts/build_page.py"""
+"""Writes the project page, index.html:  python scripts/build_page.py
+
+The look follows amolina.cat; the styles are in docs/page.css.
+"""
 
 from html import escape
 from pathlib import Path
@@ -70,81 +73,124 @@ VALIDATION = [("CLIP", 30.3, ""), ("Fine-tuned CLIP", 33.5, ""), ("Navigator, ea
 STEPS = [("Fine-tuned CLIP", 0.7, ""), ("Fine-tuned CLIP, told the steps", 22.1, ""), ("Navigator", 31.7, "ours")]
 
 
+GITHUB = "https://github.com/EauDeData/nav-arxives"
+
+
 def chain(entries: str) -> str:
-    return "<ol class=chain>" + "".join(f"<li>{escape(e)}</li>" for e in entries.split("|")) + "</ol>"
+    return '<ol class="chain">' + "".join(f"<li>{escape(e)}</li>" for e in entries.split("|")) + "</ol>"
 
 
-def film(item: tuple, lead: bool = False) -> str:
+def video(name: str, title: str) -> str:
+    return (f'<video controls muted playsinline preload="none" width="1920" height="1080" '
+            f'poster="docs/videos/posters/{name}.jpg" aria-label="{escape(title)}">'
+            f'<source src="docs/videos/{name}.mp4" type="video/mp4"></video>')
+
+
+def film(number: int, item: tuple) -> str:
     name, title, question, entries, answer, solved, remark = item
     right = answer == entries.split("|")[-1]
-    given = "" if right else f" It said <b>{escape(answer)}</b>."
-    level = "h2" if lead else "h3"
-    return f"""<article class="film{' lead' if lead else ''}">
-<video controls muted playsinline preload="none" width="1920" height="1080" poster="docs/videos/posters/{name}.jpg" aria-label="{escape(title)}"><source src="docs/videos/{name}.mp4" type="video/mp4"></video>
-<div><{level}>{escape(title)}</{level}>
-<p class=question>{escape(question)}</p>
+    said = "" if right else f"It said <b>{escape(answer)}</b>. "
+    return f"""<article class="film" data-right="{'yes' if right else 'no'}">
+{video(name, title)}
+<div class="m mono"><span>{number:02d} · <b class="{'' if right else 'red'}">{'Right' if right else 'Wrong'}</b></span><span>Solved {solved} / 8</span></div>
+<h3>{escape(title)}</h3>
+<p>{escape(question)}</p>
 {chain(entries)}
-<p class=result><b class="{'ok' if right else 'no'}">{'Right' if right else 'Wrong'}.</b>{given} Solved in {solved} of 8 attempts. {escape(remark)}</p></div>
+{f'<p class="remark">{said}{escape(remark)}</p>' if said or remark else ''}
 </article>"""
 
 
 def bars(rows: list) -> str:
-    return "<dl class=bars>" + "".join(
-        f'<div class="{kind}"><dt>{escape(label)}</dt><dd><i style="width:{value * 2}%"></i><span>{value}%</span></dd></div>'
+    return '<dl class="bars">' + "".join(
+        f'<div class="{kind}"><dt>{escape(label)}</dt><dd><i style="width:{value * 2}%"></i><b>{value}</b></dd></div>'
         for label, value, kind in rows) + "</dl>"
 
+
+def section(number: int, anchor: str, title: str, aside: str, content: str) -> str:
+    return f"""<section id="{anchor}">
+<div class="sh"><span class="n mono">§{number:02d}</span><h2>{title}</h2><span class="aside mono">{aside}</span></div>
+{content}
+</section>"""
+
+
+LEAD = FILMS[0]
+WRONG = sum(f[4] != f[3].split("|")[-1] for f in FILMS)
+
+HOW = """<div class="reqs">
+<div class="req"><span class="n mono">i.</span><h3>Propose</h3><p>One model starts at a photo and walks from entry to entry in the archive’s graph. Where it stops is the answer. It earns most when about half of the attempts solve its puzzle.</p></div>
+<div class="req"><span class="n mono">ii.</span><h3>Navigate</h3><p>The other sees only the photo and the question. In at most eight actions it can look for similar photos, search, open pages, find two entries together, compare candidates, read the text in the photo, and answer.</p></div>
+<div class="req"><span class="n mono">iii.</span><h3>Learn</h3><p>It tries every puzzle eight times, and reinforcement learning (GRPO) strengthens what the better attempts did. Both models are LoRA adapters on Qwen3-VL-4B; the archive searches its photos with CLIP.</p></div>
+</div>"""
+
+FILM_LIST = f"""<p class="lede">Each film shows a puzzle being made and then <em>one real attempt</em> to solve it. They were recorded during training and picked by hand for variety, failures included, so they do not measure how often the model is right.</p>
+<div class="filters"><button class="chip mono" data-show="all" aria-pressed="true">All</button><button class="chip mono" data-show="yes" aria-pressed="false">Right</button><button class="chip mono" data-show="no" aria-pressed="false">Wrong</button><span class="count mono" aria-live="polite"><b id="shown">{len(FILMS)}</b> / {len(FILMS)} retrieved</span></div>
+<div class="grid">{"".join(film(i, f) for i, f in enumerate(FILMS, 1))}</div>"""
+
+RESULTS = f"""<div class="results">
+<div class="res"><div class="big">+3.2</div><div><h3>What does this photo show?</h3>
+<p>Who, where, when, or which article. Percent right on 2,262 validation questions.</p>{bars(VALIDATION)}
+<p class="remark">Points over fine-tuned CLIP, 95% interval 1.4 to 5.0, from one training run. The current navigator has not played this exam.</p></div></div>
+<div class="res"><div class="big">31.7</div><div><h3>Follow two or three links from the photo.</h3>
+<p>Puzzles like those in the films. Percent right on 145 practice questions.</p>{bars(STEPS)}
+<p class="remark">A small exam: 24 to 39 for the navigator (95% interval). It gets 39 with two steps and 16 with three.</p></div></div>
+</div>
+<p class="lede after">The test questions are sealed: no system has played them. <a href="{GITHUB}/blob/main/docs/results.md">All results and their limits</a></p>"""
+
+TRY = f"""<div class="try"><div>
+<h3>A small public archive, on your own machine.</h3>
+<p>85 Wikidata entries, 72 photos and 8 questions. Browse it by hand without a GPU:</p>
+<pre><code>pip install -e ".[archive,test]"
+scripts/demo.sh    # http://127.0.0.1:8790</code></pre>
+<p>Or connect any OpenAI-compatible endpoint, type a request, choose a photo, and watch the model work:</p>
+<pre><code>scripts/serve_navigator.sh \\
+    path/to/arxives-navigator-lora-4B</code></pre>
+<p class="remark">The model weights are not in the repository.</p>
+</div><figure><img src="docs/images/website.png" width="1440" height="900" loading="lazy" alt="The website: the steps of the navigator on the left, the archive on the right">
+<figcaption class="mono">A real run on the small archive. <a href="{GITHUB}/blob/main/mock_archive/ATTRIBUTION.md">Photo sources ↗</a></figcaption></figure></div>"""
 
 PAGE = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>nav-arxives: a small model that finds its way through a photo archive</title>
-<meta name="description" content="A 4-billion-parameter vision-language model that answers questions about a photo by using a photo archive.">
+<meta name="description" content="A 4-billion-parameter vision-language model that answers questions about a photo by navigating a photo archive.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&amp;family=Martian+Mono:wdth,wght@75..112.5,300..600&amp;display=swap">
 <link rel="stylesheet" href="docs/page.css">
 </head>
 <body>
-<header>
-<nav><b>nav-arxives</b><a href="#films">Films</a><a href="#how">How it works</a><a href="#results">Results</a><a href="#try">Try it</a><a href="https://github.com/EauDeData/nav-arxives">Code</a></nav>
-<h1>A small model that finds its way through a photo archive</h1>
-<p class=intro>It gets a photo and a question. It looks for similar photos, opens pages, follows the links between people, places and films, and answers. A second model invents the puzzles it learns from.</p>
-</header>
+<nav class="nav mono"><a href="#top">nav-arxives</a><ul><li><a href="#how">How</a></li><li><a href="#films">Films</a></li><li><a href="#results">Results</a></li><li><a href="#try">Try it</a></li></ul></nav>
 <main>
-<section>{film(FILMS[0], True)}</section>
-
-<section id="how"><h2>How it works</h2>
-<div class=how>
-<div class=maker><h3>The proposer invents a puzzle</h3><p>It starts at a photo and walks from entry to entry in the archive’s graph. The place where it stops is the answer. It earns most when about half of the attempts solve its puzzle.</p></div>
-<div class=bot><h3>The navigator tries eight times</h3><p>It sees only the photo and the question. In at most eight actions it can look for similar photos, search, open pages, find two entries together, compare candidates, read the text in the photo, and answer.</p></div>
-<div class=learn><h3>The better attempts teach</h3><p>Reinforcement learning (GRPO) strengthens what the better attempts did. Both models are LoRA adapters on Qwen3-VL-4B. The archive searches its photos with CLIP.</p></div>
-</div></section>
-
-<section id="results"><h2>Results</h2>
-<div class=results>
-<figure><figcaption><h3>What does this photo show?</h3><p>Who, where, when, or which article. 2,262 validation questions.</p></figcaption>{bars(VALIDATION)}
-<p class=note>+3.2 points over fine-tuned CLIP, 95% interval 1.4 to 5.0. One training run. The current navigator has not played this exam.</p></figure>
-<figure><figcaption><h3>Follow two or three links</h3><p>Puzzles like those in the films. 145 practice questions.</p></figcaption>{bars(STEPS)}
-<p class=note>The exam is small: 24 to 39% for the navigator (95%). It gets 39% with two steps and 16% with three.</p></figure>
-</div>
-<p>The test questions are sealed: no system has played them. <a href="https://github.com/EauDeData/nav-arxives/blob/main/docs/results.md">All results and their limits</a></p></section>
-
-<section id="films"><h2>Sixteen films</h2>
-<p class=lede>Each film shows a puzzle being made and then one real attempt to solve it. They were recorded during training and picked by hand for variety, failures included, so they are not a measure of how often it is right.</p>
-<div class=grid>{"".join(film(f) for f in FILMS[1:])}</div></section>
-
-<section id="try"><h2>Try it</h2>
-<p>The repository has a small public archive: 85 Wikidata entries, 72 photos and 8 questions. You can browse it by hand without a GPU.</p>
-<pre><code>pip install -e ".[archive,test]"
-scripts/demo.sh            # http://127.0.0.1:8790</code></pre>
-<p>To watch a model use it, connect any OpenAI-compatible endpoint. Type a request, choose a photo, press <b>Ask</b>.</p>
-<pre><code>scripts/serve_navigator.sh path/to/arxives-navigator-lora-4B</code></pre>
-<img src="docs/images/website.png" loading="lazy" alt="The website: the steps of the navigator on the left, the archive on the right">
-<p class=note>A real run of the navigator on the small archive. Photos: Wikimedia Commons, see <a href="https://github.com/EauDeData/nav-arxives/blob/main/mock_archive/ATTRIBUTION.md">sources</a>.</p></section>
+<section class="hero" id="top">
+<h1 aria-label="nav-arxives"><span class="ln"><span>Nav</span></span><span class="ln"><span>Arxives</span></span></h1>
+<div class="hero-row"><p>A small vision-language model gets a photo and a question. It <b>searches the archive, opens pages and follows the links</b> until it can answer.</p>
+<div class="hero-links mono"><a href="{GITHUB}">Code <span>↗</span></a><a href="{GITHUB}/blob/main/docs/method.md">Method <span>↗</span></a><a href="{GITHUB}/blob/main/docs/benchmark.md">Benchmark <span>↗</span></a></div></div>
+<figure class="fig1">{video(LEAD[0], LEAD[1])}
+<figcaption><p class="q">{escape(LEAD[2])}</p>{chain(LEAD[3])}</figcaption></figure>
+<div class="hero-cap mono"><span><b>Fig. 1</b> — {escape(LEAD[1])}. {escape(LEAD[6])}</span><span class="red">A real run · press play</span></div>
+</section>
+{section(1, "how", "How it works", "Two models, one archive", HOW)}
+{section(2, "films", "Films", f"{len(FILMS)} puzzles, {WRONG} failures", FILM_LIST)}
+{section(3, "results", "Results", "Against fine-tuned CLIP", RESULTS)}
+{section(4, "try", "Try it", "No GPU needed to browse", TRY)}
 </main>
-<footer><p>Photos in the films belong to their archives and authors and appear here as part of the demonstration. The raw archive data and the model weights are not in the repository.</p></footer>
+<footer><div class="mark" aria-hidden="true"><span class="mk">Nav<span class="red">.</span>Arxives</span></div>
+<div class="foot mono"><span>Photos in the films belong to their archives and authors, shown as part of the demonstration.</span><a href="{GITHUB}">GitHub @EauDeData ↗</a></div></footer>
 <script>
-document.querySelectorAll('video').forEach(function (v) {{ v.addEventListener('play', function () {{
-  document.querySelectorAll('video').forEach(function (o) {{ if (o !== v) o.pause(); }}); }}); }});
+const videos = [...document.querySelectorAll('video')], chips = [...document.querySelectorAll('.chip')];
+videos.forEach(v => v.addEventListener('play', () => videos.forEach(o => o !== v && o.pause())));
+chips.forEach(chip => chip.addEventListener('click', () => {{
+  let shown = 0;
+  chips.forEach(c => c.setAttribute('aria-pressed', c === chip));
+  document.querySelectorAll('.film').forEach(f => {{
+    f.hidden = chip.dataset.show !== 'all' && f.dataset.right !== chip.dataset.show;
+    if (f.hidden) f.querySelector('video').pause(); else shown++;
+  }});
+  document.getElementById('shown').textContent = shown;
+}}));
 </script>
 </body>
 </html>
