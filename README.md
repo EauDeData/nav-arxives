@@ -14,7 +14,7 @@ train them, the archive they work in, the benchmark, a website to use and watch 
 that films them. **Not included:** the weights, the training archive (its photos and descriptions
 are not ours to give), and the benchmark's question files.
 
-**[Project page](https://eaudedata.github.io/nav-arxives/) with [sixteen films](docs/videos)** of real puzzles and attempts.
+**[Project page](https://amolina.cat/nav-arxives/) with [sixteen films](docs/videos)** of real puzzles and attempts.
 
 ![The website: the archive on the right, the steps on the left](docs/images/website.png)
 <sub>A real run of `arxives-navigator-lora-4B` on the mock archive, on a demo question made for it (not
