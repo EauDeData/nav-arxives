@@ -1,0 +1,20 @@
+# Main recipe, first part.  From the untrained model: three rounds that imitate attempts with
+# tools drawn at random, then policy gradient.  Plain CLIP in the archive.
+# Used until solver update 80.
+run: 01_main_warmup
+stop: {solver_step: 80}
+actor:
+  proposer: written          # questions in the proposer's own words
+  combined_similar: true     # similar, part and like were one tool then
+  warm_rounds: 3
+  questions: 20
+  built_puzzles: 0
+  proposer_photos: 6
+  replay_share: 0
+  max_tokens: 220
+  exam_every: 20
+  min_steps: 300
+  gpu_memory: 0.6
+solver: {lr: 1.5e-5, warm_lr: 2.0e-5, budget: 24000, max_steps: 3000, entropy_control: constant}
+proposer: {lr: 1.5e-5, warm_lr: 2.0e-5, budget: 8000, max_steps: 3000, entropy_control: constant}
+hardware: {actor: 0, solver: [1, 2], solver_shares: [1.58, 1], proposer: 2}

@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nav-arxives"
+version = "0.1.0"
+description = "A small vision-language model that learns to answer questions by using a photo archive"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pillow", "pyyaml", "torch"]
+
+[project.optional-dependencies]
+archive = ["open_clip_torch", "transformers"]
+train = ["peft", "safetensors", "transformers", "vllm"]
+video = ["imageio-ffmpeg", "playwright"]
+test = ["pytest"]
+
+[project.scripts]
+arxives-toy = "arxives.toy:main"
+arxives-build = "arxives.data.build:main"
+arxives-embed = "arxives.clip.embed:main"
+arxives-clip-finetune = "arxives.clip.finetune:main"
+arxives-clip-baseline = "arxives.clip.baseline:main"
+arxives-serve = "arxives.archive.server:main"
+arxives-train = "arxives.rl.launch:main"
+arxives-merge = "arxives.tools.merge_lora:main"
+arxives-bench-build = "arxives.bench.build:main"
+arxives-play = "arxives.bench.play:main"
+arxives-score = "arxives.bench.score:main"
+arxives-web = "arxives.web.app:main"
+arxives-record = "arxives.video.record:main"
+arxives-film-data = "arxives.video.prepare:main"
+arxives-film = "arxives.video.film:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"arxives.web" = ["static/*"]
+"arxives.video" = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100

@@ -1,0 +1,34 @@
+[
+ {
+  "photo": 901,
+  "question": "Find the spouse of the founder of an award received by the person in this photo."
+ },
+ {
+  "photo": 902,
+  "question": "Find a student of the father of the person in this photo."
+ },
+ {
+  "photo": 903,
+  "question": "Find a teacher of the person in this photo."
+ },
+ {
+  "photo": 904,
+  "question": "Find the place of study of the person in this photo."
+ },
+ {
+  "photo": 905,
+  "question": "Find the place of death of the person in this photo."
+ },
+ {
+  "photo": 906,
+  "question": "Find the spouse of the person in this photo."
+ },
+ {
+  "photo": 907,
+  "question": "Who is a person in this photo?"
+ },
+ {
+  "photo": 908,
+  "question": "Who is a person in this photo?"
+ }
+]

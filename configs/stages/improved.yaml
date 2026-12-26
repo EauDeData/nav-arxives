@@ -1,0 +1,11 @@
+# Not part of the lineage of the published models: the settings we would start with today
+# (they are the defaults of the code).  Entropy is held at a level by a thermostat, turns
+# are short, nothing is cut from the tail of the distribution.
+run: improved
+actor:
+  questions: 20
+  built_puzzles: 10
+  proposer_photos: 4
+solver: {passes: 2, ema: 0.95}
+proposer: {budget: 12000}
+hardware: {actor: 0, solver: [1, 2, 3], solver_shares: [1.58, 1, 1], proposer: 3}

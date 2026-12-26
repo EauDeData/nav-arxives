@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Archive</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <button id="home" class="logo" type="button">The Archive</button>
+  <form id="search" class="bar">
+    <img id="mini" alt="" hidden>
+    <input id="query" type="search" autocomplete="off" aria-label="Search words"
+           placeholder="Search names, places, words…">
+    <input id="from" inputmode="numeric" maxlength="4" placeholder="from" aria-label="From year">
+    <input id="to" inputmode="numeric" maxlength="4" placeholder="to" aria-label="To year">
+    <button type="submit">Search</button>
+  </form>
+  <nav aria-label="More tools">
+    <button id="similar" type="button" class="photo-tool">Similar photos</button>
+    <button id="like" type="button" class="photo-tool">Photo + words</button>
+    <button id="part" type="button" class="photo-tool">Part of photo</button>
+    <button id="read" type="button" class="photo-tool">Read text</button>
+    <button id="gear" type="button" aria-label="Settings of the model">Settings</button>
+  </nav>
+</header>
+<main>
+  <aside>
+    <section>
+      <h2>Photo</h2>
+      <div id="chosen" class="chosen"><p>No photo chosen.</p></div>
+      <label class="upload">Upload a photo
+        <input id="file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <button id="clear" type="button" hidden>Remove</button>
+    </section>
+    <section>
+      <h2>Ask the model</h2>
+      <form id="ask">
+        <textarea id="request" rows="3" maxlength="600" aria-label="Your request"
+                  placeholder="What do you want to know?"></textarea>
+        <p id="untrained" class="note" hidden>Without a photo this is outside what the navigator
+          was trained for: it learned from a photo and a question. The photo tools are off.</p>
+        <div class="row">
+          <button type="submit" id="go">Ask</button>
+          <button type="button" id="stop" hidden>Stop</button>
+          <label class="limit">at most <input id="most" type="number" min="1" max="20" value="8">
+            actions</label>
+        </div>
+      </form>
+    </section>
+    <section id="progress" hidden>
+      <h2 id="state" role="status"></h2>
+      <button id="follow" type="button" hidden>Follow the model again</button>
+      <ol id="steps"></ol>
+      <div id="answer" hidden></div>
+    </section>
+  </aside>
+  <article id="page" aria-live="polite"></article>
+</main>
+<dialog id="settings">
+  <form method="dialog">
+    <h2>Model</h2>
+    <p>Any OpenAI-compatible address, for example a local vLLM. A remote one receives your photo
+      and the pages that the model opens: use a local one for a private archive.</p>
+    <label>Address <input id="url" type="text" spellcheck="false"></label>
+    <label>Model or LoRA name <input id="model" type="text" spellcheck="false"></label>
+    <label>Key, if it needs one <input id="key" type="password" autocomplete="off"></label>
+    <p id="locked" class="note" hidden>These settings can only be changed when the site listens on
+      this machine only.</p>
+    <p id="tested" role="status"></p>
+    <div class="row">
+      <button id="save" type="button">Save</button>
+      <button id="test" type="button">Test connection</button>
+      <button value="close">Close</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Goes on with 03a; an unfinished walk now costs 0.3.  Used until solver update 110.
+run: 03_puzzles
+stop: {solver_step: 110}
+actor:
+  questions: 10
+  built_puzzles: 0
+  proposer_photos: 5
+  replay_share: 0
+  max_tokens: 220
+  exam_every: 20
+  wave: 56
+  walk:
+    require_shown_links: false
+    offer_only_shown_links: false
+    look_ahead: false
+    spread_directions: false
+    unfinished_reward: -0.3
+solver: {lr: 3.0e-5, budget: 20000, entropy_control: constant}
+proposer: {lr: 3.0e-5, budget: 8000, entropy_control: constant}
+hardware: {actor: 0, solver: [1, 2], solver_shares: [1.3, 1], proposer: 2}

@@ -1,0 +1,224 @@
+[
+ {
+  "id": "0",
+  "photo": 901,
+  "made_by": "Scripted demo on the mock archive - not a run of the trained adapters",
+  "record": "no description | names: Elvis Presley | date: unknown",
+  "first": [
+   "person in this photo"
+  ],
+  "walk": [
+   {
+    "say": "I start with the person.\n<action>{\"tool\": \"take\", \"step\": \"person\"}</action>",
+    "action": {
+     "step": "person",
+     "action": "take"
+    },
+    "reply": "Path: person. You are at: Elvis Presley\nPossible steps, with the number of entries they lead to: died in (2), award (3)\n(7 actions left)",
+    "path": [
+     "person"
+    ],
+    "at": [
+     [
+      "Elvis Presley"
+     ]
+    ]
+   },
+   {
+    "say": "An award may lead to somebody else.\n<action>{\"tool\": \"take\", \"step\": \"award\"}</action>",
+    "action": {
+     "step": "award",
+     "action": "take"
+    },
+    "reply": "Path: person -> award. You are at: Grammy Lifetime Achievement Award, star on Hollywood Walk of Fame, Presidential Medal of Freedom\nPossible steps, with the number of entries they lead to: founded by (1)\n(6 actions left)",
+    "path": [
+     "person",
+     "award"
+    ],
+    "at": [
+     [
+      "Elvis Presley"
+     ],
+     [
+      "Grammy Lifetime Achievement Award",
+      "star on Hollywood Walk of Fame",
+      "Presidential Medal of Freedom"
+     ]
+    ]
+   },
+   {
+    "say": "Someone must have founded one of these.\n<action>{\"tool\": \"take\", \"step\": \"founded by\"}</action>",
+    "action": {
+     "step": "founded by",
+     "action": "take"
+    },
+    "reply": "Path: person -> award -> founded by. You are at: John F. Kennedy\nPossible steps, with the number of entries they lead to: spouse (1), father (1), mother (1), sibling (1), party (1), position held (2), educated at (2), conflict (1)\n(5 actions left)",
+    "path": [
+     "person",
+     "award",
+     "founded by"
+    ],
+    "at": [
+     [
+      "Elvis Presley"
+     ],
+     [
+      "Grammy Lifetime Achievement Award",
+      "star on Hollywood Walk of Fame",
+      "Presidential Medal of Freedom"
+     ],
+     [
+      "John F. Kennedy"
+     ]
+    ]
+   },
+   {
+    "say": "From the founder I go on to the family.\n<action>{\"tool\": \"take\", \"step\": \"spouse\"}</action>",
+    "action": {
+     "step": "spouse",
+     "action": "take"
+    },
+    "reply": "Path: person -> award -> founded by -> spouse. You are at: Jacqueline Kennedy Onassis\nPossible steps, with the number of entries they lead to: none, finish or undo\n(4 actions left)",
+    "path": [
+     "person",
+     "award",
+     "founded by",
+     "spouse"
+    ],
+    "at": [
+     [
+      "Elvis Presley"
+     ],
+     [
+      "Grammy Lifetime Achievement Award",
+      "star on Hollywood Walk of Fame",
+      "Presidential Medal of Freedom"
+     ],
+     [
+      "John F. Kennedy"
+     ],
+     [
+      "Jacqueline Kennedy Onassis"
+     ]
+    ]
+   },
+   {
+    "say": "Three steps, and one clear answer.\n<action>{\"tool\": \"finish\"}</action>",
+    "action": {
+     "action": "finish"
+    },
+    "reply": "",
+    "path": [
+     "person",
+     "award",
+     "founded by",
+     "spouse"
+    ],
+    "at": [
+     [
+      "Elvis Presley"
+     ],
+     [
+      "Grammy Lifetime Achievement Award",
+      "star on Hollywood Walk of Fame",
+      "Presidential Medal of Freedom"
+     ],
+     [
+      "John F. Kennedy"
+     ],
+     [
+      "Jacqueline Kennedy Onassis"
+     ]
+    ]
+   }
+  ],
+  "question": "Find the spouse of the founder of an award received by the person in this photo.",
+  "path": [
+   "person",
+   "award",
+   "founded by",
+   "spouse"
+  ],
+  "truth": [
+   "Jacqueline Kennedy Onassis"
+  ],
+  "tries": [
+   {
+    "steps": [
+     {
+      "say": "I look for photos like this one.\n<action>{\"tool\": \"similar\"}</action>",
+      "action": {
+       "action": "similar"
+      },
+      "reply": "Photos:\n- no date [Richard Nixon] Portrait of Richard Nixon as Vice President\n- 1946 [Duke Ellington; New York City] Duke Ellington in a dark pullover\n- 1962 [Robert F. Kennedy] Robert F. Kennedy on arrival at an airport\n- 1957 [Elvis Presley] Elvis Presley in a publicity photo for the film Jailhouse Rock\n- 1970 [Coretta Scott King] Coretta Scott King after her arrival in the Netherlands\n- 1956 [Rosa Parks] Portrait of Rosa Parks\n- 1940 [Ella Fitzgerald] Ella Fitzgerald in front of a red curtain\n- no date [Niels Bohr] Portrait of the young Niels Bohr\nWhat fits best, best first:\npeople: Elvis Presley, Robert F. Kennedy, Richard Nixon, Duke Ellington, Frank Sinatra\nplaces: New York City, White House, Graceland, Memphis, Chicago\narticles: First Lady of the United States, Columbia Records, President of the United States, United States senator, star on Hollywood Walk of Fame\nyears: 1946, 1962, 1957, 1947\n(7 actions left)"
+     },
+     {
+      "say": "It looks like Elvis Presley. His page should name his awards.\n<action>{\"tool\": \"open\", \"entry\": \"Elvis Presley\"}</action>",
+      "action": {
+       "entry": "Elvis Presley",
+       "action": "open"
+      },
+      "reply": "Page: Elvis Presley\ndied in: Memphis, Graceland\naward: Grammy Lifetime Achievement Award, star on Hollywood Walk of Fame, Presidential Medal of Freedom\nburied in: Graceland\nlived in: Graceland\nwith: Richard Nixon (1)\nplaces: White House (1)\nyears: 1957-1970, mostly 1957-1970\nPhotos (2):\n- 1957 [Elvis Presley] Elvis Presley in a publicity photo for the film Jailhouse Rock\n- 1970 [Elvis Presley; Richard Nixon; White House] Elvis Presley and Richard Nixon shake hands in the Oval Office\n(6 actions left)"
+     },
+     {
+      "say": "The Presidential Medal of Freedom was founded by a person.\n<action>{\"tool\": \"open\", \"entry\": \"Presidential Medal of Freedom\"}</action>",
+      "action": {
+       "entry": "Presidential Medal of Freedom",
+       "action": "open"
+      },
+      "reply": "Page: Presidential Medal of Freedom\naward of: Elvis Presley, Frank Sinatra, Ronald Reagan, Martin Luther King Jr., Lyndon B. Johnson\nfounded by: John F. Kennedy\nPhotos (1):\n- no date [Presidential Medal of Freedom] A Presidential Medal of Freedom in its case\n(5 actions left)"
+     },
+     {
+      "say": "John F. Kennedy founded it. Who was the spouse?\n<action>{\"tool\": \"open\", \"entry\": \"John F. Kennedy\"}</action>",
+      "action": {
+       "entry": "John F. Kennedy",
+       "action": "open"
+      },
+      "reply": "Page: John F. Kennedy\nspouse: Jacqueline Kennedy Onassis\nfather: Joseph P. Kennedy Sr.\nmother: Rose Kennedy\nsibling: Robert F. Kennedy\neducated at: Harvard College, Princeton University\naward: Presidential Medal of Freedom\nparty: Democratic Party\nposition held: President of the United States, United States senator\nconflict: World War II\nfounded by of: Presidential Medal of Freedom\nburied in: Arlington National Cemetery\nwith: Jacqueline Kennedy Onassis (1), Eleanor Roosevelt (1)\nplaces: White House (2), Washington, D.C. (1)\nyears: 1961-1963, mostly 1962-1963\nPhotos (4):\n- 1961 [John F. Kennedy] Portrait of John F. Kennedy\n- 1963 [Jacqueline Kennedy Onassis; John F. Kennedy; Washington, D.C.] The Kennedys in an open car during a state visit\n- 1963 [John F. Kennedy; White House] John F. Kennedy is given a turkey for Thanksgiving\n- 1962 [Eleanor Roosevelt; John F. Kennedy; White House] Eleanor Roosevelt and John F. Kennedy at the start of a commission on the status of women\n(4 actions left)"
+     },
+     {
+      "say": "That is Jacqueline Kennedy Onassis.\n<action>{\"tool\": \"answer\", \"entry\": \"Jacqueline Kennedy Onassis\"}</action>",
+      "action": {
+       "entry": "Jacqueline Kennedy Onassis",
+       "action": "answer"
+      },
+      "reply": ""
+     }
+    ],
+    "answer": "Jacqueline Kennedy Onassis",
+    "entry": 14,
+    "right": true
+   },
+   {
+    "steps": [
+     {
+      "say": "I look for photos like this one.\n<action>{\"tool\": \"similar\"}</action>",
+      "action": {
+       "action": "similar"
+      },
+      "reply": "Photos:\n- no date [Richard Nixon] Portrait of Richard Nixon as Vice President\n- 1946 [Duke Ellington; New York City] Duke Ellington in a dark pullover\n- 1962 [Robert F. Kennedy] Robert F. Kennedy on arrival at an airport\n- 1957 [Elvis Presley] Elvis Presley in a publicity photo for the film Jailhouse Rock\n- 1970 [Coretta Scott King] Coretta Scott King after her arrival in the Netherlands\n- 1956 [Rosa Parks] Portrait of Rosa Parks\n- 1940 [Ella Fitzgerald] Ella Fitzgerald in front of a red curtain\n- no date [Niels Bohr] Portrait of the young Niels Bohr\nWhat fits best, best first:\npeople: Elvis Presley, Robert F. Kennedy, Richard Nixon, Duke Ellington, Frank Sinatra\nplaces: New York City, White House, Graceland, Memphis, Chicago\narticles: First Lady of the United States, Columbia Records, President of the United States, United States senator, star on Hollywood Walk of Fame\nyears: 1946, 1962, 1957, 1947\n(7 actions left)"
+     },
+     {
+      "say": "The first photo shows Richard Nixon.\n<action>{\"tool\": \"open\", \"entry\": \"Richard Nixon\"}</action>",
+      "action": {
+       "entry": "Richard Nixon",
+       "action": "open"
+      },
+      "reply": "Page: Richard Nixon\nspouse: Pat Nixon\nparty: Republican Party\nposition held: President of the United States, Vice President of the United States, United States senator\nconflict: World War II\nwith: Pat Nixon (2), Elvis Presley (1), Frank Sinatra (1)\nplaces: White House (3), New York City (1)\nyears: 1968-1973, mostly 1970-1973\nPhotos (5):\n- no date [Richard Nixon] Portrait of Richard Nixon as Vice President\n- 1970 [Elvis Presley; Richard Nixon; White House] Elvis Presley and Richard Nixon shake hands in the Oval Office\n- 1968 [Richard Nixon; New York City] Richard Nixon visits Levi Eshkol in a hotel\n- 1973 [Frank Sinatra; Richard Nixon; Pat Nixon; White House] Frank Sinatra with the Nixons after he sang at the White House\n(6 actions left)"
+     },
+     {
+      "say": "His spouse was Pat Nixon.\n<action>{\"tool\": \"answer\", \"entry\": \"Pat Nixon\"}</action>",
+      "action": {
+       "entry": "Pat Nixon",
+       "action": "answer"
+      },
+      "reply": ""
+     }
+    ],
+    "answer": "Pat Nixon",
+    "entry": 5,
+    "right": false
+   }
+  ]
+ }
+]

@@ -1,0 +1,232 @@
+{"a": "Richard Nixon", "relation": "spouse", "b": "Pat Nixon", "inverse": "spouse"}
+{"a": "Ronald Reagan", "relation": "spouse", "b": "Nancy Reagan", "inverse": "spouse"}
+{"a": "Martin Luther King Jr.", "relation": "spouse", "b": "Coretta Scott King", "inverse": "spouse"}
+{"a": "Lyndon B. Johnson", "relation": "spouse", "b": "Lady Bird Johnson", "inverse": "spouse"}
+{"a": "Jacqueline Kennedy Onassis", "relation": "spouse", "b": "John F. Kennedy", "inverse": "spouse"}
+{"a": "Joseph P. Kennedy Sr.", "relation": "spouse", "b": "Rose Kennedy", "inverse": "spouse"}
+{"a": "Marie Curie", "relation": "spouse", "b": "Pierre Curie", "inverse": "spouse"}
+{"a": "Robert Schumann", "relation": "spouse", "b": "Clara Schumann", "inverse": "spouse"}
+{"a": "Irène Joliot-Curie", "relation": "spouse", "b": "Frédéric Joliot-Curie", "inverse": "spouse"}
+{"a": "John F. Kennedy", "relation": "father", "b": "Joseph P. Kennedy Sr.", "inverse": "child"}
+{"a": "Robert F. Kennedy", "relation": "father", "b": "Joseph P. Kennedy Sr.", "inverse": "child"}
+{"a": "Clara Schumann", "relation": "father", "b": "Friedrich Wieck", "inverse": "child"}
+{"a": "Irène Joliot-Curie", "relation": "father", "b": "Pierre Curie", "inverse": "child"}
+{"a": "Ève Curie", "relation": "father", "b": "Pierre Curie", "inverse": "child"}
+{"a": "John F. Kennedy", "relation": "mother", "b": "Rose Kennedy", "inverse": "child"}
+{"a": "Robert F. Kennedy", "relation": "mother", "b": "Rose Kennedy", "inverse": "child"}
+{"a": "Irène Joliot-Curie", "relation": "mother", "b": "Marie Curie", "inverse": "child"}
+{"a": "Ève Curie", "relation": "mother", "b": "Marie Curie", "inverse": "child"}
+{"a": "John F. Kennedy", "relation": "sibling", "b": "Robert F. Kennedy", "inverse": "sibling"}
+{"a": "Irène Joliot-Curie", "relation": "sibling", "b": "Ève Curie", "inverse": "sibling"}
+{"a": "Walt Disney", "relation": "born in", "b": "Chicago", "inverse": null}
+{"a": "Eleanor Roosevelt", "relation": "born in", "b": "New York City", "inverse": null}
+{"a": "Niels Bohr", "relation": "born in", "b": "Copenhagen", "inverse": null}
+{"a": "Marie Curie", "relation": "born in", "b": "Warsaw", "inverse": null}
+{"a": "Clara Schumann", "relation": "born in", "b": "Leipzig", "inverse": null}
+{"a": "Pierre Curie", "relation": "born in", "b": "Paris", "inverse": null}
+{"a": "Frédéric Joliot-Curie", "relation": "born in", "b": "Paris", "inverse": null}
+{"a": "Duke Ellington", "relation": "born in", "b": "Washington, D.C.", "inverse": null}
+{"a": "Paul Langevin", "relation": "born in", "b": "Paris", "inverse": null}
+{"a": "Ève Curie", "relation": "born in", "b": "Paris", "inverse": null}
+{"a": "Dwight D. Eisenhower", "relation": "died in", "b": "Washington, D.C.", "inverse": null}
+{"a": "Elvis Presley", "relation": "died in", "b": "Memphis", "inverse": null}
+{"a": "Elvis Presley", "relation": "died in", "b": "Graceland", "inverse": null}
+{"a": "Frank Sinatra", "relation": "died in", "b": "Los Angeles", "inverse": null}
+{"a": "Louis Armstrong", "relation": "died in", "b": "New York City", "inverse": null}
+{"a": "Martin Luther King Jr.", "relation": "died in", "b": "Memphis", "inverse": null}
+{"a": "Rosa Parks", "relation": "died in", "b": "Detroit", "inverse": null}
+{"a": "Jacqueline Kennedy Onassis", "relation": "died in", "b": "New York City", "inverse": null}
+{"a": "Eleanor Roosevelt", "relation": "died in", "b": "New York City", "inverse": null}
+{"a": "Robert F. Kennedy", "relation": "died in", "b": "Los Angeles", "inverse": null}
+{"a": "Albert Einstein", "relation": "died in", "b": "Princeton", "inverse": null}
+{"a": "Niels Bohr", "relation": "died in", "b": "Copenhagen", "inverse": null}
+{"a": "Johannes Brahms", "relation": "died in", "b": "Vienna", "inverse": null}
+{"a": "Pierre Curie", "relation": "died in", "b": "Paris", "inverse": null}
+{"a": "Irène Joliot-Curie", "relation": "died in", "b": "Paris", "inverse": null}
+{"a": "Frédéric Joliot-Curie", "relation": "died in", "b": "Paris", "inverse": null}
+{"a": "Duke Ellington", "relation": "died in", "b": "New York City", "inverse": null}
+{"a": "Paul Langevin", "relation": "died in", "b": "Paris", "inverse": null}
+{"a": "Ève Curie", "relation": "died in", "b": "New York City", "inverse": null}
+{"a": "Nancy Reagan", "relation": "educated at", "b": "Smith College", "inverse": null}
+{"a": "Jacqueline Kennedy Onassis", "relation": "educated at", "b": "University of Paris", "inverse": null}
+{"a": "Jacqueline Kennedy Onassis", "relation": "educated at", "b": "Smith College", "inverse": null}
+{"a": "John F. Kennedy", "relation": "educated at", "b": "Harvard College", "inverse": null}
+{"a": "John F. Kennedy", "relation": "educated at", "b": "Princeton University", "inverse": null}
+{"a": "Joseph P. Kennedy Sr.", "relation": "educated at", "b": "Harvard University", "inverse": null}
+{"a": "Robert F. Kennedy", "relation": "educated at", "b": "Harvard College", "inverse": null}
+{"a": "Robert F. Kennedy", "relation": "educated at", "b": "Harvard University", "inverse": null}
+{"a": "Niels Bohr", "relation": "educated at", "b": "University of Copenhagen", "inverse": null}
+{"a": "Marie Curie", "relation": "educated at", "b": "University of Paris", "inverse": null}
+{"a": "Helen Keller", "relation": "educated at", "b": "Harvard University", "inverse": null}
+{"a": "Irène Joliot-Curie", "relation": "educated at", "b": "University of Paris", "inverse": null}
+{"a": "Paul Langevin", "relation": "educated at", "b": "University of Paris", "inverse": null}
+{"a": "Gabriel Lippmann", "relation": "educated at", "b": "University of Paris", "inverse": null}
+{"a": "Dwight D. Eisenhower", "relation": "award", "b": "Atoms for Peace Award", "inverse": null}
+{"a": "Elvis Presley", "relation": "award", "b": "Grammy Lifetime Achievement Award", "inverse": null}
+{"a": "Elvis Presley", "relation": "award", "b": "star on Hollywood Walk of Fame", "inverse": null}
+{"a": "Elvis Presley", "relation": "award", "b": "Presidential Medal of Freedom", "inverse": null}
+{"a": "Frank Sinatra", "relation": "award", "b": "Presidential Medal of Freedom", "inverse": null}
+{"a": "Frank Sinatra", "relation": "award", "b": "Grammy Lifetime Achievement Award", "inverse": null}
+{"a": "Frank Sinatra", "relation": "award", "b": "Congressional Gold Medal", "inverse": null}
+{"a": "Frank Sinatra", "relation": "award", "b": "star on Hollywood Walk of Fame", "inverse": null}
+{"a": "Ronald Reagan", "relation": "award", "b": "Presidential Medal of Freedom", "inverse": null}
+{"a": "Ronald Reagan", "relation": "award", "b": "Congressional Gold Medal", "inverse": null}
+{"a": "Ronald Reagan", "relation": "award", "b": "star on Hollywood Walk of Fame", "inverse": null}
+{"a": "Louis Armstrong", "relation": "award", "b": "Grammy Lifetime Achievement Award", "inverse": null}
+{"a": "Louis Armstrong", "relation": "award", "b": "star on Hollywood Walk of Fame", "inverse": null}
+{"a": "Martin Luther King Jr.", "relation": "award", "b": "Nobel Peace Prize", "inverse": null}
+{"a": "Martin Luther King Jr.", "relation": "award", "b": "Presidential Medal of Freedom", "inverse": null}
+{"a": "Martin Luther King Jr.", "relation": "award", "b": "Congressional Gold Medal", "inverse": null}
+{"a": "Lyndon B. Johnson", "relation": "award", "b": "Presidential Medal of Freedom", "inverse": null}
+{"a": "Coretta Scott King", "relation": "award", "b": "Congressional Gold Medal", "inverse": null}
+{"a": "Nancy Reagan", "relation": "award", "b": "Presidential Medal of Freedom", "inverse": null}
+{"a": "Nancy Reagan", "relation": "award", "b": "Congressional Gold Medal", "inverse": null}
+{"a": "Ella Fitzgerald", "relation": "award", "b": "Presidential Medal of Freedom", "inverse": null}
+{"a": "Ella Fitzgerald", "relation": "award", "b": "Grammy Lifetime Achievement Award", "inverse": null}
+{"a": "Ella Fitzgerald", "relation": "award", "b": "star on Hollywood Walk of Fame", "inverse": null}
+{"a": "Rosa Parks", "relation": "award", "b": "Congressional Gold Medal", "inverse": null}
+{"a": "Rosa Parks", "relation": "award", "b": "Presidential Medal of Freedom", "inverse": null}
+{"a": "Walt Disney", "relation": "award", "b": "Presidential Medal of Freedom", "inverse": null}
+{"a": "Walt Disney", "relation": "award", "b": "Congressional Gold Medal", "inverse": null}
+{"a": "Walt Disney", "relation": "award", "b": "star on Hollywood Walk of Fame", "inverse": null}
+{"a": "Lady Bird Johnson", "relation": "award", "b": "Presidential Medal of Freedom", "inverse": null}
+{"a": "Lady Bird Johnson", "relation": "award", "b": "Congressional Gold Medal", "inverse": null}
+{"a": "John F. Kennedy", "relation": "award", "b": "Presidential Medal of Freedom", "inverse": null}
+{"a": "Robert F. Kennedy", "relation": "award", "b": "Congressional Gold Medal", "inverse": null}
+{"a": "Robert F. Kennedy", "relation": "award", "b": "Presidential Medal of Freedom", "inverse": null}
+{"a": "Albert Einstein", "relation": "award", "b": "Nobel Prize in Physics", "inverse": null}
+{"a": "Niels Bohr", "relation": "award", "b": "Nobel Prize in Physics", "inverse": null}
+{"a": "Niels Bohr", "relation": "award", "b": "Atoms for Peace Award", "inverse": null}
+{"a": "Marie Curie", "relation": "award", "b": "Nobel Prize in Chemistry", "inverse": null}
+{"a": "Marie Curie", "relation": "award", "b": "Nobel Prize in Physics", "inverse": null}
+{"a": "Helen Keller", "relation": "award", "b": "Presidential Medal of Freedom", "inverse": null}
+{"a": "Pierre Curie", "relation": "award", "b": "Nobel Prize in Physics", "inverse": null}
+{"a": "Irène Joliot-Curie", "relation": "award", "b": "Nobel Prize in Chemistry", "inverse": null}
+{"a": "Frédéric Joliot-Curie", "relation": "award", "b": "Nobel Prize in Chemistry", "inverse": null}
+{"a": "Neil Armstrong", "relation": "award", "b": "Presidential Medal of Freedom", "inverse": null}
+{"a": "Neil Armstrong", "relation": "award", "b": "Congressional Space Medal of Honor", "inverse": null}
+{"a": "Neil Armstrong", "relation": "award", "b": "Congressional Gold Medal", "inverse": null}
+{"a": "Neil Armstrong", "relation": "award", "b": "star on Hollywood Walk of Fame", "inverse": null}
+{"a": "John Glenn", "relation": "award", "b": "Presidential Medal of Freedom", "inverse": null}
+{"a": "John Glenn", "relation": "award", "b": "Congressional Space Medal of Honor", "inverse": null}
+{"a": "John Glenn", "relation": "award", "b": "Congressional Gold Medal", "inverse": null}
+{"a": "Duke Ellington", "relation": "award", "b": "Presidential Medal of Freedom", "inverse": null}
+{"a": "Duke Ellington", "relation": "award", "b": "Grammy Lifetime Achievement Award", "inverse": null}
+{"a": "Duke Ellington", "relation": "award", "b": "star on Hollywood Walk of Fame", "inverse": null}
+{"a": "Pablo Casals", "relation": "award", "b": "Grammy Lifetime Achievement Award", "inverse": null}
+{"a": "Pablo Casals", "relation": "award", "b": "Presidential Medal of Freedom", "inverse": null}
+{"a": "Marian Anderson", "relation": "award", "b": "Presidential Medal of Freedom", "inverse": null}
+{"a": "Marian Anderson", "relation": "award", "b": "Grammy Lifetime Achievement Award", "inverse": null}
+{"a": "Marian Anderson", "relation": "award", "b": "Congressional Gold Medal", "inverse": null}
+{"a": "Marian Anderson", "relation": "award", "b": "star on Hollywood Walk of Fame", "inverse": null}
+{"a": "Gabriel Lippmann", "relation": "award", "b": "Nobel Prize in Physics", "inverse": null}
+{"a": "Joseph John Thomson", "relation": "award", "b": "Nobel Prize in Physics", "inverse": null}
+{"a": "Dwight D. Eisenhower", "relation": "party", "b": "Republican Party", "inverse": null}
+{"a": "Richard Nixon", "relation": "party", "b": "Republican Party", "inverse": null}
+{"a": "Frank Sinatra", "relation": "party", "b": "Democratic Party", "inverse": null}
+{"a": "Frank Sinatra", "relation": "party", "b": "Republican Party", "inverse": null}
+{"a": "Ronald Reagan", "relation": "party", "b": "Republican Party", "inverse": null}
+{"a": "Ronald Reagan", "relation": "party", "b": "Democratic Party", "inverse": null}
+{"a": "Pat Nixon", "relation": "party", "b": "Republican Party", "inverse": null}
+{"a": "Lyndon B. Johnson", "relation": "party", "b": "Democratic Party", "inverse": null}
+{"a": "Nancy Reagan", "relation": "party", "b": "Republican Party", "inverse": null}
+{"a": "Walt Disney", "relation": "party", "b": "Republican Party", "inverse": null}
+{"a": "Walt Disney", "relation": "party", "b": "Democratic Party", "inverse": null}
+{"a": "Jacqueline Kennedy Onassis", "relation": "party", "b": "Democratic Party", "inverse": null}
+{"a": "Lady Bird Johnson", "relation": "party", "b": "Democratic Party", "inverse": null}
+{"a": "John F. Kennedy", "relation": "party", "b": "Democratic Party", "inverse": null}
+{"a": "Joseph P. Kennedy Sr.", "relation": "party", "b": "Democratic Party", "inverse": null}
+{"a": "Eleanor Roosevelt", "relation": "party", "b": "Democratic Party", "inverse": null}
+{"a": "Robert F. Kennedy", "relation": "party", "b": "Democratic Party", "inverse": null}
+{"a": "John Glenn", "relation": "party", "b": "Democratic Party", "inverse": null}
+{"a": "Rose Kennedy", "relation": "party", "b": "Democratic Party", "inverse": null}
+{"a": "Dwight D. Eisenhower", "relation": "position held", "b": "President of the United States", "inverse": null}
+{"a": "Richard Nixon", "relation": "position held", "b": "President of the United States", "inverse": null}
+{"a": "Richard Nixon", "relation": "position held", "b": "Vice President of the United States", "inverse": null}
+{"a": "Richard Nixon", "relation": "position held", "b": "United States senator", "inverse": null}
+{"a": "Ronald Reagan", "relation": "position held", "b": "President of the United States", "inverse": null}
+{"a": "Pat Nixon", "relation": "position held", "b": "First Lady of the United States", "inverse": null}
+{"a": "Lyndon B. Johnson", "relation": "position held", "b": "President of the United States", "inverse": null}
+{"a": "Lyndon B. Johnson", "relation": "position held", "b": "Vice President of the United States", "inverse": null}
+{"a": "Lyndon B. Johnson", "relation": "position held", "b": "United States senator", "inverse": null}
+{"a": "Nancy Reagan", "relation": "position held", "b": "First Lady of the United States", "inverse": null}
+{"a": "Jacqueline Kennedy Onassis", "relation": "position held", "b": "First Lady of the United States", "inverse": null}
+{"a": "Lady Bird Johnson", "relation": "position held", "b": "First Lady of the United States", "inverse": null}
+{"a": "John F. Kennedy", "relation": "position held", "b": "President of the United States", "inverse": null}
+{"a": "John F. Kennedy", "relation": "position held", "b": "United States senator", "inverse": null}
+{"a": "Eleanor Roosevelt", "relation": "position held", "b": "First Lady of the United States", "inverse": null}
+{"a": "Robert F. Kennedy", "relation": "position held", "b": "United States senator", "inverse": null}
+{"a": "John Glenn", "relation": "position held", "b": "United States senator", "inverse": null}
+{"a": "Niels Bohr", "relation": "student of", "b": "Joseph John Thomson", "inverse": null}
+{"a": "Robert Schumann", "relation": "student of", "b": "Friedrich Wieck", "inverse": null}
+{"a": "Clara Schumann", "relation": "student of", "b": "Friedrich Wieck", "inverse": null}
+{"a": "Irène Joliot-Curie", "relation": "student of", "b": "Paul Langevin", "inverse": null}
+{"a": "Paul Langevin", "relation": "student of", "b": "Pierre Curie", "inverse": null}
+{"a": "Marie Curie", "relation": "student of", "b": "Gabriel Lippmann", "inverse": null}
+{"a": "Pierre Curie", "relation": "student of", "b": "Gabriel Lippmann", "inverse": null}
+{"a": "Paul Langevin", "relation": "student of", "b": "Joseph John Thomson", "inverse": null}
+{"a": "Paul Langevin", "relation": "student of", "b": "Gabriel Lippmann", "inverse": null}
+{"a": "Dwight D. Eisenhower", "relation": "conflict", "b": "World War II", "inverse": null}
+{"a": "Dwight D. Eisenhower", "relation": "conflict", "b": "Korean War", "inverse": null}
+{"a": "Richard Nixon", "relation": "conflict", "b": "World War II", "inverse": null}
+{"a": "Ronald Reagan", "relation": "conflict", "b": "World War II", "inverse": null}
+{"a": "Lyndon B. Johnson", "relation": "conflict", "b": "World War II", "inverse": null}
+{"a": "John F. Kennedy", "relation": "conflict", "b": "World War II", "inverse": null}
+{"a": "Robert F. Kennedy", "relation": "conflict", "b": "World War II", "inverse": null}
+{"a": "Neil Armstrong", "relation": "conflict", "b": "Korean War", "inverse": null}
+{"a": "John Glenn", "relation": "conflict", "b": "Korean War", "inverse": null}
+{"a": "John Glenn", "relation": "conflict", "b": "World War II", "inverse": null}
+{"a": "Ève Curie", "relation": "conflict", "b": "World War II", "inverse": null}
+{"a": "Jacqueline Kennedy Onassis", "relation": "employer", "b": "Smith College", "inverse": null}
+{"a": "Albert Einstein", "relation": "employer", "b": "Princeton University", "inverse": null}
+{"a": "Niels Bohr", "relation": "employer", "b": "University of Copenhagen", "inverse": null}
+{"a": "Marie Curie", "relation": "employer", "b": "University of Paris", "inverse": null}
+{"a": "Pierre Curie", "relation": "employer", "b": "University of Paris", "inverse": null}
+{"a": "Neil Armstrong", "relation": "employer", "b": "National Aeronautics and Space Administration", "inverse": null}
+{"a": "John Glenn", "relation": "employer", "b": "National Aeronautics and Space Administration", "inverse": null}
+{"a": "Gabriel Lippmann", "relation": "employer", "b": "University of Paris", "inverse": null}
+{"a": "Presidential Medal of Freedom", "relation": "founded by", "b": "John F. Kennedy", "inverse": null}
+{"a": "National Aeronautics and Space Administration", "relation": "founded by", "b": "Dwight D. Eisenhower", "inverse": null}
+{"a": "Martin Luther King Jr.", "relation": "influenced by", "b": "Mahatma Gandhi", "inverse": null}
+{"a": "Albert Einstein", "relation": "influenced by", "b": "Mahatma Gandhi", "inverse": null}
+{"a": "White House", "relation": "is in", "b": "Washington, D.C.", "inverse": "contains"}
+{"a": "Graceland", "relation": "is in", "b": "Memphis", "inverse": "contains"}
+{"a": "University of Paris", "relation": "is in", "b": "Paris", "inverse": "contains"}
+{"a": "Princeton University", "relation": "is in", "b": "Princeton", "inverse": "contains"}
+{"a": "Elvis Presley", "relation": "buried in", "b": "Graceland", "inverse": null}
+{"a": "Jacqueline Kennedy Onassis", "relation": "buried in", "b": "Arlington National Cemetery", "inverse": null}
+{"a": "John F. Kennedy", "relation": "buried in", "b": "Arlington National Cemetery", "inverse": null}
+{"a": "Robert F. Kennedy", "relation": "buried in", "b": "Arlington National Cemetery", "inverse": null}
+{"a": "Marie Curie", "relation": "buried in", "b": "Panthéon", "inverse": null}
+{"a": "Pierre Curie", "relation": "buried in", "b": "Panthéon", "inverse": null}
+{"a": "John Glenn", "relation": "buried in", "b": "Arlington National Cemetery", "inverse": null}
+{"a": "Paul Langevin", "relation": "buried in", "b": "Panthéon", "inverse": null}
+{"a": "Elvis Presley", "relation": "lived in", "b": "Graceland", "inverse": null}
+{"a": "Lyndon B. Johnson", "relation": "lived in", "b": "White House", "inverse": null}
+{"a": "Rosa Parks", "relation": "lived in", "b": "Detroit", "inverse": null}
+{"a": "Walt Disney", "relation": "lived in", "b": "Los Angeles", "inverse": null}
+{"a": "Walt Disney", "relation": "lived in", "b": "Chicago", "inverse": null}
+{"a": "Eleanor Roosevelt", "relation": "lived in", "b": "New York City", "inverse": null}
+{"a": "Eleanor Roosevelt", "relation": "lived in", "b": "Washington, D.C.", "inverse": null}
+{"a": "Albert Einstein", "relation": "lived in", "b": "Princeton", "inverse": null}
+{"a": "Niels Bohr", "relation": "lived in", "b": "Copenhagen", "inverse": null}
+{"a": "Marie Curie", "relation": "lived in", "b": "Warsaw", "inverse": null}
+{"a": "Marie Curie", "relation": "lived in", "b": "Paris", "inverse": null}
+{"a": "Johannes Brahms", "relation": "lived in", "b": "Vienna", "inverse": null}
+{"a": "Robert Schumann", "relation": "lived in", "b": "Leipzig", "inverse": null}
+{"a": "Irène Joliot-Curie", "relation": "lived in", "b": "Paris", "inverse": null}
+{"a": "Ève Curie", "relation": "lived in", "b": "New York City", "inverse": null}
+{"a": "Frank Sinatra", "relation": "genre", "b": "jazz", "inverse": null}
+{"a": "Louis Armstrong", "relation": "genre", "b": "jazz", "inverse": null}
+{"a": "Ella Fitzgerald", "relation": "genre", "b": "jazz", "inverse": null}
+{"a": "Duke Ellington", "relation": "genre", "b": "jazz", "inverse": null}
+{"a": "Frank Sinatra", "relation": "record label", "b": "Columbia Records", "inverse": null}
+{"a": "Louis Armstrong", "relation": "record label", "b": "Columbia Records", "inverse": null}
+{"a": "Duke Ellington", "relation": "record label", "b": "Columbia Records", "inverse": null}
+{"a": "Pablo Casals", "relation": "record label", "b": "Columbia Records", "inverse": null}
+{"a": "Albert Einstein", "relation": "participant of", "b": "5th Solvay Conference on Physics", "inverse": "participant"}
+{"a": "Niels Bohr", "relation": "participant of", "b": "5th Solvay Conference on Physics", "inverse": "participant"}
+{"a": "Marie Curie", "relation": "participant of", "b": "5th Solvay Conference on Physics", "inverse": "participant"}
+{"a": "Paul Langevin", "relation": "participant of", "b": "5th Solvay Conference on Physics", "inverse": "participant"}
+{"a": "Irène Joliot-Curie", "relation": "student of", "b": "Marie Curie", "inverse": null}
+{"a": "Frédéric Joliot-Curie", "relation": "student of", "b": "Paul Langevin", "inverse": null}

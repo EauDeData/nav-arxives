@@ -1,0 +1,9 @@
+# The model behind the website: any OpenAI-compatible endpoint (scripts/serve_navigator.sh starts
+# a local one).  The environment variables ARXIVES_MODEL_URL, ARXIVES_MODEL_NAME and
+# ARXIVES_MODEL_KEY go first.  Keep keys out of this file: use ARXIVES_MODEL_KEY.
+base_url: http://127.0.0.1:8000/v1
+model: navigator        # name of the LoRA (or the model) on that server
+timeout: 60             # seconds for one turn
+max_tokens: 220         # per turn, as in the exams
+max_actions: 8          # as in training and in the benchmark
+max_seconds: 300        # for a whole request

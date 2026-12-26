@@ -1,0 +1,24 @@
+# From here on the archive runs on the fine-tuned CLIP (clip_weights in paths.yaml).
+# Two passes over each round, averaged weights, half-solved plain questions come back.
+run: 04_tuned_clip
+start: {solver: 03_puzzles/solver/lora_110, proposer: 03_puzzles/proposer/latest}
+stop: {rounds: 40}
+actor:
+  questions: 24
+  built_puzzles: 0
+  proposer_photos: 5
+  replay_share: 0.4
+  replay_puzzles: false
+  replay_min_questions: 40
+  max_tokens: 220
+  min_p: 0.0
+  exam_every: 25
+  min_steps: 800
+  walk:
+    require_shown_links: false
+    offer_only_shown_links: false
+    look_ahead: false
+    spread_directions: false
+solver: {lr: 3.0e-5, budget: 24000, passes: 2, ema: 0.95, entropy_control: brake}
+proposer: {lr: 3.0e-5, budget: 12000, entropy_control: brake}
+hardware: {actor: 0, solver: [1, 2, 3], solver_shares: [1.58, 1, 1], proposer: 3}

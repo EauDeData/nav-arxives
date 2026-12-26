@@ -1,0 +1,25 @@
+# Goes on with 05a with other sampling.  The proposer at update 139 (proposer/lora_139) is
+# arxives-proposer-lora-4B.  We advise against min_p: the learner is shown tokens that are
+# never sampled again, and the randomness of the policy grew.
+run: 05_final
+seed: 1
+stop: {proposer_step: 139}
+actor:
+  questions: 20
+  built_puzzles: 10
+  proposer_photos: 4
+  replay_share: 0.4
+  replay_puzzles: true
+  replay_min_questions: 30
+  max_tokens: 90
+  min_p: 0.02
+  exam_every: 25
+  min_steps: 400
+  walk:
+    require_shown_links: true
+    offer_only_shown_links: true
+    look_ahead: true
+    spread_directions: true
+solver: {lr: 3.0e-5, budget: 24000, passes: 2, ema: 0.95, entropy_control: brake}
+proposer: {lr: 3.0e-5, budget: 12000, entropy_control: brake}
+hardware: {actor: 0, solver: [1, 2, 3], solver_shares: [1.58, 1, 1], proposer: 3}

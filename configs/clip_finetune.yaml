@@ -1,0 +1,10 @@
+# Fine-tuning of DFN5B ViT-H/14 on the archive: about 4,800 updates on one GPU for our archive.
+epochs: 2
+batch: 128
+lr: 2.0e-5
+image_blocks: 12      # last blocks of the image tower that learn
+text_blocks: 8        # last blocks of the text tower that learn
+layer_decay: 0.85
+weight_decay: 0.05
+mix: 0.75             # share of the new weights in the saved ones
+warm_up: 200

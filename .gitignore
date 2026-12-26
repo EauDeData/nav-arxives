@@ -1,0 +1,24 @@
+# private or large: data, weights, output
+/data/
+/runs/
+/models/
+/answers/
+/recordings/
+configs/paths.yaml
+configs/web.yaml
+*.pkl
+*.db
+*.pt
+*.npy
+*.safetensors
+*.mp4
+*.log
+!mock_archive/vectors.pt
+.env
+# python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/

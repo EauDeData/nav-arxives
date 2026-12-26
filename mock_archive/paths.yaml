@@ -1,0 +1,10 @@
+# The mock archive, ready for a CPU.  archive.pkl and words.db are made by scripts/demo.sh.
+collection: archive.pkl
+images: images
+vectors: vectors.pt
+word_index: words.db
+bench: .
+clip_model: ViT-B-32               # small; the published results use the default, DFN5B ViT-H/14
+clip_pretrained: laion2b_s34b_b79k
+archive_urls:
+  - http://127.0.0.1:8781

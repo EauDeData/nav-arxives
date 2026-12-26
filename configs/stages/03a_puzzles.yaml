@@ -1,0 +1,23 @@
+# The proposer walks over the graph, from scratch.  Until round 102 an unfinished walk cost
+# nothing.  The rules of the walk changed during our run (docs/lineage.md); this file has
+# the final ones.
+run: 03_puzzles
+start: {solver: 02_main/solver/lora_85}
+stop: {rounds: 102}
+actor:
+  questions: 10
+  built_puzzles: 0
+  proposer_photos: 5
+  replay_share: 0
+  max_tokens: 220
+  exam_every: 20
+  wave: 56
+  walk:
+    require_shown_links: false
+    offer_only_shown_links: false
+    look_ahead: false
+    spread_directions: false
+    unfinished_reward: 0.0
+solver: {lr: 3.0e-5, budget: 20000, entropy_control: constant}
+proposer: {lr: 3.0e-5, budget: 8000, entropy_control: constant}
+hardware: {actor: 0, solver: [1, 2], solver_shares: [1.3, 1], proposer: 2}

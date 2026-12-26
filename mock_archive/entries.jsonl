@@ -1,0 +1,85 @@
+{"name": "Dwight D. Eisenhower", "kinds": ["person"]}
+{"name": "Elvis Presley", "kinds": ["person"]}
+{"name": "Richard Nixon", "kinds": ["person"]}
+{"name": "Frank Sinatra", "kinds": ["person"]}
+{"name": "Ronald Reagan", "kinds": ["person"]}
+{"name": "Pat Nixon", "kinds": ["person"]}
+{"name": "Louis Armstrong", "kinds": ["person"]}
+{"name": "Martin Luther King Jr.", "kinds": ["person"]}
+{"name": "Lyndon B. Johnson", "kinds": ["person"]}
+{"name": "Coretta Scott King", "kinds": ["person"]}
+{"name": "Nancy Reagan", "kinds": ["person"]}
+{"name": "Ella Fitzgerald", "kinds": ["person"]}
+{"name": "Rosa Parks", "kinds": ["person"]}
+{"name": "Walt Disney", "kinds": ["person"]}
+{"name": "Jacqueline Kennedy Onassis", "kinds": ["person"]}
+{"name": "Lady Bird Johnson", "kinds": ["person"]}
+{"name": "John F. Kennedy", "kinds": ["person"]}
+{"name": "Joseph P. Kennedy Sr.", "kinds": ["person"]}
+{"name": "Eleanor Roosevelt", "kinds": ["person"]}
+{"name": "Robert F. Kennedy", "kinds": ["person"]}
+{"name": "Albert Einstein", "kinds": ["person"]}
+{"name": "Niels Bohr", "kinds": ["person"]}
+{"name": "Marie Curie", "kinds": ["person"]}
+{"name": "Helen Keller", "kinds": ["person"]}
+{"name": "Johannes Brahms", "kinds": ["person"]}
+{"name": "Robert Schumann", "kinds": ["person"]}
+{"name": "Clara Schumann", "kinds": ["person"]}
+{"name": "Pierre Curie", "kinds": ["person"]}
+{"name": "Irène Joliot-Curie", "kinds": ["person"]}
+{"name": "Frédéric Joliot-Curie", "kinds": ["person"]}
+{"name": "Neil Armstrong", "kinds": ["person"]}
+{"name": "John Glenn", "kinds": ["person"]}
+{"name": "Duke Ellington", "kinds": ["person"]}
+{"name": "Pablo Casals", "kinds": ["person"]}
+{"name": "Marian Anderson", "kinds": ["person"]}
+{"name": "Presidential Medal of Freedom", "kinds": ["article"]}
+{"name": "White House", "kinds": ["place"], "lat": 38.8978, "lon": -77.0367}
+{"name": "Graceland", "kinds": ["place"], "lat": 35.0461, "lon": -90.0258}
+{"name": "Harvard University", "kinds": ["article"]}
+{"name": "Congressional Gold Medal", "kinds": ["article"]}
+{"name": "Nobel Prize in Physics", "kinds": ["article"]}
+{"name": "Nobel Prize in Chemistry", "kinds": ["article"]}
+{"name": "Nobel Peace Prize", "kinds": ["article"]}
+{"name": "Grammy Lifetime Achievement Award", "kinds": ["article"]}
+{"name": "star on Hollywood Walk of Fame", "kinds": ["article"]}
+{"name": "Atoms for Peace Award", "kinds": ["article"]}
+{"name": "Congressional Space Medal of Honor", "kinds": ["article"]}
+{"name": "President of the United States", "kinds": ["article"]}
+{"name": "First Lady of the United States", "kinds": ["article"]}
+{"name": "Vice President of the United States", "kinds": ["article"]}
+{"name": "United States senator", "kinds": ["article"]}
+{"name": "Democratic Party", "kinds": ["article"]}
+{"name": "Republican Party", "kinds": ["article"]}
+{"name": "World War II", "kinds": ["article"]}
+{"name": "Korean War", "kinds": ["article"]}
+{"name": "New York City", "kinds": ["place"], "lat": 40.7128, "lon": -74.0061}
+{"name": "Paris", "kinds": ["place"], "lat": 48.8567, "lon": 2.3522}
+{"name": "Washington, D.C.", "kinds": ["place"], "lat": 38.895, "lon": -77.0367}
+{"name": "Chicago", "kinds": ["place"], "lat": 41.8819, "lon": -87.6278}
+{"name": "Los Angeles", "kinds": ["place"], "lat": 34.0522, "lon": -118.2437}
+{"name": "Memphis", "kinds": ["place"], "lat": 35.1461, "lon": -90.0519}
+{"name": "Copenhagen", "kinds": ["place"], "lat": 55.6761, "lon": 12.5689}
+{"name": "Leipzig", "kinds": ["place"], "lat": 51.3406, "lon": 12.3747}
+{"name": "Vienna", "kinds": ["place"], "lat": 48.2083, "lon": 16.3725}
+{"name": "Warsaw", "kinds": ["place"], "lat": 52.23, "lon": 21.0111}
+{"name": "Princeton", "kinds": ["place"], "lat": 40.3522, "lon": -74.6569}
+{"name": "Detroit", "kinds": ["place"], "lat": 42.3317, "lon": -83.0475}
+{"name": "University of Paris", "kinds": ["article"]}
+{"name": "Harvard College", "kinds": ["article"]}
+{"name": "Princeton University", "kinds": ["article"]}
+{"name": "Smith College", "kinds": ["article"]}
+{"name": "University of Copenhagen", "kinds": ["article"]}
+{"name": "National Aeronautics and Space Administration", "kinds": ["article"]}
+{"name": "jazz", "kinds": ["article"]}
+{"name": "Columbia Records", "kinds": ["article"]}
+{"name": "Arlington National Cemetery", "kinds": ["place"], "lat": 38.8786, "lon": -77.0683}
+{"name": "Panthéon", "kinds": ["place"], "lat": 48.8462, "lon": 2.3461}
+{"name": "Paul Langevin", "kinds": ["person"]}
+{"name": "Gabriel Lippmann", "kinds": ["person"]}
+{"name": "Friedrich Wieck", "kinds": ["person"]}
+{"name": "Rose Kennedy", "kinds": ["person"]}
+{"name": "Ève Curie", "kinds": ["person"]}
+{"name": "Joseph John Thomson", "kinds": ["person"]}
+{"name": "Mahatma Gandhi", "kinds": ["person"]}
+{"name": "5th Solvay Conference on Physics", "kinds": ["article"]}

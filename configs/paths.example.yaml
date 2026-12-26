@@ -1,0 +1,10 @@
+# Copy to paths.yaml and fill in.  Paths are relative to this file.
+collection: ../data/archive.pkl      # made by arxives-build
+images: ../data/images               # folder that the "file" fields of the photos start from
+vectors: ../data/vectors.pt          # made by arxives-embed
+word_index: ../data/words.db         # made at the first start of the archive
+bench: ../data/bench                 # question files, made by arxives-bench-build
+runs: ../runs                        # output of the training
+clip_weights: null                   # file written by arxives-clip-finetune; null = plain CLIP
+archive_urls:                        # one address per copy of the archive server
+  - http://127.0.0.1:8781

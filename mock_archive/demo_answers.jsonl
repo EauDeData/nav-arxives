@@ -1,0 +1,8 @@
+{"photo": 901, "question": "Find the spouse of the founder of an award received by the person in this photo.", "start": "person", "steps": ["award", "founded by", "spouse"], "truth": ["Jacqueline Kennedy Onassis"]}
+{"photo": 902, "question": "Find a student of the father of the person in this photo.", "start": "person", "steps": ["father", "student of of"], "truth": ["Paul Langevin"]}
+{"photo": 903, "question": "Find a teacher of the person in this photo.", "start": "person", "steps": ["student of"], "truth": ["Friedrich Wieck"]}
+{"photo": 904, "question": "Find the place of study of the person in this photo.", "start": "person", "steps": ["educated at"], "truth": ["Harvard University"]}
+{"photo": 905, "question": "Find the place of death of the person in this photo.", "start": "person", "steps": ["died in"], "truth": ["New York City"]}
+{"photo": 906, "question": "Find the spouse of the person in this photo.", "start": "person", "steps": ["spouse"], "truth": ["Jacqueline Kennedy Onassis"]}
+{"photo": 907, "question": "Who is a person in this photo?", "start": "person", "steps": [], "truth": ["Rosa Parks"]}
+{"photo": 908, "question": "Who is a person in this photo?", "start": "person", "steps": [], "truth": ["John Glenn"]}
