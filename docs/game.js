@@ -1,4 +1,4 @@
-/* The game of Fig. 2: you are the proposer.  All answers were played by the real navigator
+/* The game of Fig. 3: you are the proposer.  All answers were played by the real navigator
    beforehand (scripts/play_mock_puzzles.py); nothing is made up here. */
 (() => {
   const $ = id => document.getElementById(id), GAME = window.GAME;

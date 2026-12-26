@@ -15,8 +15,12 @@ On our private archive. Percent right; "–" means not measured. The test split 
 
 - **The clean result** is that of the main recipe: 36.7 against 33.5, +3.2 points, 95% interval 1.4 to
   5.0. It is one training run, so the interval does not cover the luck of training.
+- **Where it wins**: in naming people, above all people in film photos (47 against 6). Without the questions
+  about film people the gain is +1.4 points, 95% interval -0.4 to 3.1, which is not a clear win. Places,
+  years and Wikipedia articles are ties.
 - **The navigator's 37.1 was picked**: it is the best practice exam of its run (35.3, 35.1, 36.4, 36.2,
-  **37.1**, 35.3). A repeat of the exam gave 36.4. It has not played validation, so no gain is claimed.
+  **37.1**, 35.3). Repeats of the exam gave 36.4 and
+  37.2. It has not played validation, so no gain is claimed.
 
 ## Steps
 

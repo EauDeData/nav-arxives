@@ -53,7 +53,30 @@ section:not(.hero) { padding-top: var(--gap); }
 .remark b { color: var(--fg); font-weight: 500; }
 
 
-/* Fig. 2: the loop between the two models */
+/* Fig. 2: the architecture */
+.arch { padding: 0 var(--g) 24px; }
+.scroll { overflow-x: auto; }
+.arch svg { display: block; width: 100%; min-width: 860px; height: auto; }
+.arch text { fill: var(--fg); text-anchor: middle; font-family: var(--sans); }
+.arch .t { font-size: 15px; font-weight: 500; font-stretch: 92%; }
+.arch .s { font: 11px var(--mono); font-stretch: 80%; fill: var(--dim); }
+.arch .h { font-size: 19px; font-weight: 800; font-stretch: 125%; letter-spacing: -.02em; text-transform: uppercase; }
+.arch rect { fill: var(--bg); stroke: var(--faint); }
+.arch .group { fill: none; stroke: var(--dim); }
+.arch .data rect { stroke: var(--fg); }
+.arch .frozen rect { fill: var(--bg2); }
+.arch .trained rect { fill: var(--red); stroke: var(--red); }
+.arch .trained text { fill: #000; }
+.arch path { fill: none; stroke: var(--fg); stroke-width: 1.3; }
+.arch .link { stroke: var(--faint); marker-end: none; }
+.arch .update { stroke: var(--red); stroke-dasharray: 5 4; }
+.arch .tip, .arch .tip-red { stroke: none; fill: var(--fg); }
+.arch .tip-red { fill: var(--red); }
+.arch .key { display: flex; align-items: center; gap: 8px; margin-top: 18px; color: var(--dim); }
+.key .dash { width: 22px; height: 0; border: 0; border-top: 2px dashed var(--red); }
+.arch + .hero-cap { margin-bottom: clamp(60px, 9vw, 130px); }
+
+/* Fig. 3: the loop between the two models, as a game */
 .duel-title { padding: 0 var(--g); font-size: clamp(28px, 4.7vw, 74px); font-weight: 500; font-stretch: 84%; line-height: 1.02; letter-spacing: -.028em; max-width: 15em; text-wrap: balance; margin-bottom: clamp(36px, 5vw, 64px); }
 .duel { display: grid; grid-template: "a b c" auto "f e d" auto / minmax(0, 1fr) minmax(0, .62fr) minmax(0, 1fr); padding: 0 var(--g) 40px; }
 .duel .a { grid-area: a; } .duel .b { grid-area: b; } .duel .c { grid-area: c; } .duel .d { grid-area: d; } .duel .e { grid-area: e; } .duel .f { grid-area: f; }

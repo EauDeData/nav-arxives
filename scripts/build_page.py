@@ -116,6 +116,61 @@ def section(number: int, anchor: str, title: str, aside: str, content: str) -> s
 LEAD = FILMS[0]
 WRONG = sum(f[4] != f[3].split("|")[-1] for f in FILMS)
 
+def architecture() -> str:
+    """Fig. 2: the usual kind of diagram.  Red = trained, grey = frozen, dashed = updates."""
+    def box(x, y, w, h, kind, *lines):
+        top = y + h / 2 - 9 * (len(lines) - 1) + 5
+        words = "".join(f'<text class="{"t" if i == 0 else "s"}" x="{x + w / 2}" y="{top + 18 * i}">{line}</text>'
+                        for i, line in enumerate(lines))
+        return f'<g class="{kind}"><rect x="{x}" y="{y}" width="{w}" height="{h}"/>{words}</g>'
+
+    def path(d, kind="flow"):
+        return f'<path class="{kind}" d="{d}" marker-end="url(#{"tip-red" if kind == "update" else "tip"})"/>'
+
+    def note(x, y, text, anchor="middle", kind="s"):
+        return f'<text class="{kind}" x="{x}" y="{y}" style="text-anchor:{anchor}">{text}</text>'
+
+    def model(y, name, lora):
+        return (f'<rect class="group" x="230" y="{y}" width="300" height="150"/>' + note(358, y + 30, name, "start", "h")
+                + box(246, y + 46, 98, 86, "trained", "LoRA", lora, "rank 128")
+                + box(358, y + 46, 156, 86, "frozen", "Qwen3-VL-4B", "frozen, shared"))
+
+    tips = "".join(f'<marker id="{name}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="{name}" d="M0 0 10 5 0 10z"/></marker>'
+                   for name in ("tip", "tip-red"))
+    parts = [
+        # inputs
+        box(10, 90, 150, 90, "data", "Photo", "+ its record"), path("M160 135H228"),
+        box(10, 390, 150, 90, "data", "Photo", "+ question"), path("M160 435H228"),
+        note(10, 502, "in training also plain", "start"), note(10, 518, "questions and puzzles", "start"),
+        note(10, 534, "built from the graph", "start"),
+        # models
+        model(60, "Proposer", "φ"), model(360, "Navigator", "θ"),
+        path("M300 210V270H85V388"), note(192, 262, "question = the path in words"),
+        # archive
+        '<rect class="group" x="690" y="60" width="230" height="450"/>', note(706, 86, "Archive", "start", "h"),
+        note(706, 104, "1.0M photos, 166k entries", "start"),
+        box(706, 118, 198, 74, "frozen", "Knowledge graph", "entries, facts, links"),
+        box(706, 318, 198, 46, "frozen", "Fine-tuned CLIP", "photo search"),
+        box(706, 374, 198, 34, "frozen", "Word search"), box(706, 418, 198, 34, "frozen", "Part detector (OWLv2)"),
+        box(706, 462, 198, 34, "frozen", "Text reader (OCR)"), path("M805 194V316", "link"),
+        note(816, 246, "pages", "start"), note(816, 262, "photo links", "start"),
+        # turns
+        path("M530 120H704"), note(610, 111, "follow a link"), path("M704 160H532"), note(610, 178, "possible links"),
+        path("M530 410H688"), note(609, 401, "action"), path("M688 460H532"), note(609, 478, "page or results"),
+        note(609, 440, "at most 8 times"),
+        # verdict
+        box(1000, 240, 180, 90, "data", "Verdict", "s = share of the 8", "attempts solved"),
+        path("M904 155H1090V238"), note(998, 146, "true answer"),
+        path("M470 510V560H1090V332"), note(780, 551, "8 answers"),
+        # updates
+        path("M1180 270H1215V20H295V104", "update"), note(740, 13, "GRPO update of φ: pay 4s(1 − s), more for new puzzles that need the archive"),
+        path("M1180 300H1215V612H295V494", "update"), note(740, 632, "GRPO update of θ: each attempt against the average of its eight"),
+    ]
+    return f"""<figure class="arch"><div class="scroll" tabindex="0" role="group" aria-label="Architecture diagram"><svg viewBox="0 0 1230 645" role="img" aria-label="The proposer walks over the knowledge graph and makes a question. The navigator answers it with up to eight archive actions, eight times. The share of right answers gives the reward that updates the LoRA weights of both models."><defs>{tips}</defs>{"".join(parts)}</svg></div>
+<p class="key mono"><i class="end"></i>trained <i class="off"></i>frozen <i class="dash"></i>update after every round</p></figure>
+<div class="hero-cap mono"><span><b>Fig. 2</b> — Architecture. One frozen vision-language model, two LoRA adapters that train each other.</span></div>"""
+
+
 def figure() -> str:
     """The loop between the two models, as a game: docs/game.js fills it from docs/game-data.js."""
     share = [i / 40 for i in range(41)]
@@ -135,10 +190,10 @@ def figure() -> str:
 <div class="pass back e" aria-live="polite"><span class="mono">Solved</span><strong id="score">– / 8</strong><i class="arrow"></i><span class="mono">The verdict</span></div>
 <div class="box f" id="pay"><h3>Your pay <b id="pay-value">–</b></h3><svg viewBox="0 0 300 118" aria-hidden="true"><line x1="10" x2="290" y1="96" y2="96"/><polyline points="{curve}"/><line class="drop" id="drop" y2="96"/><circle id="dot" r="5"/><text x="10" y="113">0 / 8</text><text x="150" y="113" text-anchor="middle">4 / 8</text><text x="290" y="113" text-anchor="end">8 / 8</text></svg><p id="pay-text"></p><p class="mono best">Your best so far <b id="best">0.00</b> of 1</p></div>
 </figure>
-<div class="hero-cap mono"><span><b>Fig. 2</b> — The training loop. In training a puzzle must also be new and need the archive. <a href="{GITHUB}/blob/main/mock_archive/ATTRIBUTION.md">Photo sources ↗</a></span><span class="red">Both models learn, round after round</span></div>"""
+<div class="hero-cap mono"><span><b>Fig. 3</b> — The training loop. In training a puzzle must also be new and need the archive. <a href="{GITHUB}/blob/main/mock_archive/ATTRIBUTION.md">Photo sources ↗</a></span><span class="red">Both models learn, round after round</span></div>"""
 
 
-HOW = figure() + """<p class="lede after">Both models are LoRA adapters on Qwen3-VL-4B and learn by reinforcement learning (GRPO). The archive searches its photos with CLIP.</p>"""
+HOW = architecture() + figure()
 
 FILM_LIST = f"""<p class="lede">Each film shows a puzzle being made and then <em>one real attempt</em> to solve it. They were recorded during training and picked by hand for variety, failures included, so they do not measure how often the model is right.</p>
 <div class="filters"><button class="chip mono" data-show="all" aria-pressed="true">All</button><button class="chip mono" data-show="yes" aria-pressed="false">Right</button><button class="chip mono" data-show="no" aria-pressed="false">Wrong</button><span class="count mono" aria-live="polite"><b id="shown">{len(FILMS)}</b> / {len(FILMS)} retrieved</span></div>
@@ -147,7 +202,7 @@ FILM_LIST = f"""<p class="lede">Each film shows a puzzle being made and then <em
 RESULTS = f"""<div class="results">
 <div class="res"><div class="big">+3.2</div><div><h3>What does this photo show?</h3>
 <p>Who, where, when, or which article. Percent right on 2,262 validation questions.</p>{bars(VALIDATION)}
-<p class="remark">Points over fine-tuned CLIP, 95% interval 1.4 to 5.0, from one training run. The current navigator has not played this exam.</p></div></div>
+<p class="remark">Points over fine-tuned CLIP, 95% interval 1.4 to 5.0, from one training run. Most of the gain is in naming people in film photos; without those questions it is +1.4 (−0.4 to 3.1). The current navigator has not played this exam.</p></div></div>
 <div class="res"><div class="big">31.7</div><div><h3>Follow two or three links from the photo.</h3>
 <p>Puzzles like those in the films. Percent right on 145 practice questions.</p>{bars(STEPS)}
 <p class="remark">A small exam: 24 to 39 for the navigator (95% interval). It gets 39 with two steps and 16 with three.</p></div></div>
