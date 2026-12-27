@@ -164,12 +164,12 @@
 <section id="results">
 <div class="sh"><span class="n mono">§03</span><h2>Results</h2><span class="aside mono">Against fine-tuned CLIP</span></div>
 <div class="results">
-<div class="res"><div class="big">+3.2</div><div><h3>What does this photo show?</h3>
-<p>Who, where, when, or which article. Percent right on 2,262 validation questions.</p><dl class="bars"><div class=""><dt>CLIP</dt><dd><i style="width:60.6%"></i><b>30.3</b></dd></div><div class=""><dt>Fine-tuned CLIP</dt><dd><i style="width:67.0%"></i><b>33.5</b></dd></div><div class="ours"><dt>Navigator, earlier version</dt><dd><i style="width:73.4%"></i><b>36.7</b></dd></div></dl>
-<p class="remark">Points over fine-tuned CLIP, 95% interval 1.4 to 5.0, from one training run. Most of the gain is in naming people in film photos; without those questions it is +1.4 (−0.4 to 3.1). The current navigator has not played this exam.</p></div></div>
-<div class="res"><div class="big">31.7</div><div><h3>Follow two or three links from the photo.</h3>
-<p>Puzzles like those in the films. Percent right on 145 practice questions.</p><dl class="bars"><div class=""><dt>Fine-tuned CLIP</dt><dd><i style="width:1.4%"></i><b>0.7</b></dd></div><div class=""><dt>Fine-tuned CLIP, told the steps</dt><dd><i style="width:44.2%"></i><b>22.1</b></dd></div><div class="ours"><dt>Navigator</dt><dd><i style="width:63.4%"></i><b>31.7</b></dd></div></dl>
-<p class="remark">A small exam: 24 to 39 for the navigator (95% interval). It gets 39 with two steps and 16 with three.</p></div></div>
+<div class="res"><div class="big">+6.1</div><div><h3>What does this photo show?</h3>
+<p>Who, where, when, or which article. Percent right on 2,262 validation questions.</p><dl class="bars"><div class=""><dt>CLIP</dt><dd><i style="width:60.6%"></i><b>30.3</b></dd></div><div class=""><dt>Fine-tuned CLIP</dt><dd><i style="width:67.0%"></i><b>33.5</b></dd></div><div class=""><dt>Navigator, earlier run</dt><dd><i style="width:73.4%"></i><b>36.7</b></dd></div><div class="ours"><dt>Navigator</dt><dd><i style="width:79.2%"></i><b>39.6</b></dd></div></dl>
+<p class="remark">Points over fine-tuned CLIP, 95% interval 4.4 to 7.7. Without the people in film photos, where CLIP is weakest, it is +4.4. An earlier, separate training run won as well. CLIP stays slightly ahead on the years of archive photos.</p></div></div>
+<div class="res"><div class="big">+11.9</div><div><h3>Follow two or three links from the photo.</h3>
+<p>Puzzles like those in the films. Percent right on 438 validation questions.</p><dl class="bars"><div class=""><dt>Fine-tuned CLIP</dt><dd><i style="width:0.0%"></i><b>0.0</b></dd></div><div class=""><dt>Fine-tuned CLIP, told the steps</dt><dd><i style="width:55.2%"></i><b>27.6</b></dd></div><div class="ours"><dt>Navigator</dt><dd><i style="width:79.0%"></i><b>39.5</b></dd></div></dl>
+<p class="remark">Points over fine-tuned CLIP that is told which links to follow, 95% interval 7.5 to 16.2. The navigator has to find them. It gets 44 with two steps and 31 with three.</p></div></div>
 </div>
 <p class="lede after">The test questions are sealed: no system has played them. <a href="https://github.com/EauDeData/nav-arxives/blob/main/docs/results.md">All results and their limits</a></p>
 </section>

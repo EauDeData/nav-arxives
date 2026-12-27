@@ -96,13 +96,12 @@ arxives-score --paths configs/paths.yaml --track single --split practice answers
 | CLIP | 26.4 | 30.3 |
 | fine-tuned CLIP | 27.6 | 33.5 |
 | untrained Qwen3-VL-4B with the archive | 9.4 | – |
-| an older navigator (*main recipe*, update 316) | 34.5 | **36.7** |
-| `arxives-navigator-lora-4B` | 37.1 | not played yet |
+| an older navigator (*main recipe*, update 316) | 34.5 | 36.7 |
+| **`arxives-navigator-lora-4B`** | 37.1 | **39.6** |
 
-The navigator's 37.1 is the best of several practice exams of one run, so it is too kind: the same
-run gave 36.4 and 36.2 before and 35.3 after. On the 145 practice questions of *steps* it has 31.7,
-against 22.1 for fine-tuned CLIP that is told the true chain. Only the older navigator has a clean result: +3.2
-points over fine-tuned CLIP (95% interval 1.4 to 5.0), one run. The **test split has never been
+On validation the navigator is 6.1 points above fine-tuned CLIP (95% interval 4.4 to 7.7). An older navigator from
+a separate run was above it too (+3.2, 1.4 to 5.0). On the 438 validation questions of *steps* it has 39.5, against
+27.6 for fine-tuned CLIP that is told the true chain. The **test split has never been
 played**. All tables and caveats: [docs/results.md](docs/results.md); rules:
 [docs/benchmark.md](docs/benchmark.md).
 

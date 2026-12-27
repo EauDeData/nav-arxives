@@ -10,10 +10,10 @@ question, uses a photo archive in at most eight actions, and answers with a name
 - **Use:** with this repository's prompt, loop and archive. The adapter alone knows no archive.
   `scripts/serve_navigator.sh`, then `arxives-web` or `arxives-play`. vLLM needs `--max-lora-rank 128`.
 
-**Results** (practice, 780 single questions): 37.1% right; fine-tuned CLIP 27.6%. This checkpoint was
-picked as the best of several practice exams, and a repeat gave 36.4. On the 145
-practice questions of two and three steps it has 31.7% (95% interval 24 to 39). It has **not** played validation or
-test. See [results](../docs/results.md).
+**Results** (validation, played once): 39.6% of 2,262 single questions right, against 33.5% for fine-tuned CLIP
+(+6.1 points, 95% interval 4.4 to 7.7). On 438 questions of two and three steps: 39.5%, against 27.6% for
+fine-tuned CLIP that is told the true chain. The checkpoint was picked on the practice exam (37.1%, which is
+therefore too kind). It has **not** played the test split. See [results](../docs/results.md).
 
 **Limits**
 - About six of ten answers are wrong. Do not use them as facts, and never to identify unknown or private

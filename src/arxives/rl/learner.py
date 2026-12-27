@@ -170,7 +170,7 @@ class RoleLearner:
             grad = self._update(imitate)
             if turn == 0:
                 self.bonus.observe(stats["surprise"])
-            if stats["kl"] > self.options.max_kl:
+            if self._agree(stats["kl"] > self.options.max_kl):
                 break  # moved far enough from the attempts
         self.step += 1
         if self.options.ema and self.rank == 0:
@@ -211,6 +211,16 @@ class RoleLearner:
             dist.all_reduce(both)
             values = both.tolist()
         return dict(zip(names, values))
+
+    def _agree(self, stop: bool) -> bool:
+        """Rank 0 decides for all: learners that disagree would wait for each other for ever."""
+        if len(self.shares) == 1:
+            return stop
+        import torch.distributed as dist
+
+        word = torch.tensor([float(stop)])
+        dist.broadcast(word, 0)
+        return bool(word[0] > 0)
 
     def _update(self, imitate: bool) -> float:
         norm = float(torch.nn.utils.clip_grad_norm_(self.weights, 1.0))
