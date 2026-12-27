@@ -5,7 +5,7 @@ A list to check before publishing or using this commercially; not legal advice.
 | part | used for | licence as far as we know |
 |---|---|---|
 | Qwen3-VL-4B-Instruct | base model of both adapters | Apache 2.0 |
-| DFN5B CLIP ViT-H-14-378 (Apple) | the archive's eyes; fine-tuned version | Apple's own model licence: **check whether derived weights may be shared and used commercially** |
+| DFN5B CLIP ViT-H-14-378 (Apple) | the archive's eyes; fine-tuned version | Apple Machine Learning Research Model licence: **noncommercial research only**, also for fine-tuned versions; sharing needs its text and notice |
 | OWLv2 base ensemble (Google) | parts of photos | Apache 2.0 |
 | CLIP ViT-B-32 laion2b (LAION) | mock archive | MIT |
 | vLLM, transformers, peft, accelerate, safetensors | training and inference | Apache 2.0 |

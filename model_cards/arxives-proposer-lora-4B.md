@@ -20,5 +20,5 @@ of the puzzles are solved about half the time.
   mistakes.
 - It prefers some kinds of steps.
 
-**Licence:** not decided. Base model and training data have their own terms, see
+**Licence:** not decided for the weights, which are not published. Base model and training data have their own terms, see
 [third_party](../docs/third_party.md).

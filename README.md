@@ -138,5 +138,10 @@ without them.
 
 ## Licence
 
-**Not decided yet**, see [LICENSE](LICENSE). Models and data from others have their own terms:
+[PolyForm Noncommercial 1.0.0](LICENSE): use, change and share the code and texts for any noncommercial
+purpose. Whoever shares it, changed or not, must pass on the licence and the `Required Notice` line that names
+the author. For commercial use, ask first.
+
+Not covered: the archive photos seen in `docs/videos/`, which belong to their owners, and the files in
+`mock_archive/`, which are public domain or CC0. Models and data from others have their own terms:
 [docs/third_party.md](docs/third_party.md).

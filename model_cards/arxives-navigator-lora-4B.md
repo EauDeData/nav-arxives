@@ -22,5 +22,5 @@ and test were played. See [results](../docs/results.md).
   photo and free conversation are outside its training.
 - It takes over mistakes and gaps of the archive.
 
-**Licence:** not decided. Base model and training data have their own terms, see
+**Licence:** not decided for the weights, which are not published. Base model and training data have their own terms, see
 [third_party](../docs/third_party.md).
