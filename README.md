@@ -91,18 +91,17 @@ arxives-play  --paths configs/paths.yaml --track single --split practice --adapt
 arxives-score --paths configs/paths.yaml --track single --split practice answers/mine.json answers/clip.json
 ```
 
-| % right, single questions | practice (780) | validation (2,262) |
-|---|---|---|
-| CLIP | 26.4 | 30.3 |
-| fine-tuned CLIP | 27.6 | 33.5 |
-| untrained Qwen3-VL-4B with the archive | 9.4 | – |
-| an older navigator (*main recipe*, update 316) | 34.5 | 36.7 |
-| **`arxives-navigator-lora-4B`** | 37.1 | **39.6** |
+| % right, single questions | practice (780) | validation (2,262) | test (2,311) |
+|---|---|---|---|
+| CLIP | 26.4 | 30.3 | 31.0 |
+| fine-tuned CLIP | 27.6 | 33.5 | 33.7 |
+| untrained Qwen3-VL-4B with the archive | 9.4 | – | – |
+| an older navigator (*main recipe*, update 316) | 34.5 | 36.7 | – |
+| **`arxives-navigator-lora-4B`** | 37.1 | 39.6 | **41.3** |
 
-On validation the navigator is 6.1 points above fine-tuned CLIP (95% interval 4.4 to 7.7). An older navigator from
-a separate run was above it too (+3.2, 1.4 to 5.0). On the 438 validation questions of *steps* it has 39.5, against
-27.6 for fine-tuned CLIP that is told the true chain. The **test split has never been
-played**. All tables and caveats: [docs/results.md](docs/results.md); rules:
+On the test the navigator is 7.6 points above fine-tuned CLIP (95% interval 6.1 to 9.2). On the 540 test
+questions of *steps* it has 38.1, against 26.3 for fine-tuned CLIP that is told the true chain. The test split was
+opened once, for the frozen model. All tables and caveats: [docs/results.md](docs/results.md); rules:
 [docs/benchmark.md](docs/benchmark.md).
 
 ## Where things are

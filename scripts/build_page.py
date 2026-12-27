@@ -69,8 +69,8 @@ FILMS = [
      "Carme Quer Bruguet|Banyoles|Dolors Bramon|Ernest Lluch", "Ernest Lluch", 5, ""),
 ]
 
-VALIDATION = [("CLIP", 30.3, ""), ("Fine-tuned CLIP", 33.5, ""), ("Navigator, earlier run", 36.7, ""), ("Navigator", 39.6, "ours")]
-STEPS = [("Fine-tuned CLIP", 0.0, ""), ("Fine-tuned CLIP, told the steps", 27.6, ""), ("Navigator", 39.5, "ours")]
+SINGLE = [("CLIP", 31.0, ""), ("Fine-tuned CLIP", 33.7, ""), ("Navigator", 41.3, "ours")]
+STEPS = [("Fine-tuned CLIP", 0.0, ""), ("Fine-tuned CLIP, told the steps", 26.3, ""), ("Navigator", 38.1, "ours")]
 
 
 GITHUB = "https://github.com/EauDeData/nav-arxives"
@@ -200,14 +200,14 @@ FILM_LIST = f"""<p class="lede">Each film shows a puzzle being made and then <em
 <div class="grid">{"".join(film(i, f) for i, f in enumerate(FILMS, 1))}</div>"""
 
 RESULTS = f"""<div class="results">
-<div class="res"><div class="big">+6.1</div><div><h3>What does this photo show?</h3>
-<p>Who, where, when, or which article. Percent right on 2,262 validation questions.</p>{bars(VALIDATION)}
-<p class="remark">Points over fine-tuned CLIP, 95% interval 4.4 to 7.7. Without the people in film photos, where CLIP is weakest, it is +4.4. An earlier, separate training run won as well. CLIP stays slightly ahead on the years of archive photos.</p></div></div>
+<div class="res"><div class="big">+7.6</div><div><h3>What does this photo show?</h3>
+<p>Who, where, when, or which article. Percent right on 2,311 test questions.</p>{bars(SINGLE)}
+<p class="remark">Points over fine-tuned CLIP, 95% interval 6.1 to 9.2. Without the people in film photos, where CLIP is weakest, it is +5.6. On the years of archive photos the two are tied.</p></div></div>
 <div class="res"><div class="big">+11.9</div><div><h3>Follow two or three links from the photo.</h3>
-<p>Puzzles like those in the films. Percent right on 438 validation questions.</p>{bars(STEPS)}
-<p class="remark">Points over fine-tuned CLIP that is told which links to follow, 95% interval 7.5 to 16.2. The navigator has to find them. It gets 44 with two steps and 31 with three.</p></div></div>
+<p>Puzzles like those in the films. Percent right on 540 test questions.</p>{bars(STEPS)}
+<p class="remark">Points over fine-tuned CLIP that is told which links to follow, 95% interval 8.0 to 15.7. The navigator has to find them. It gets 46 with two steps and 30 with three.</p></div></div>
 </div>
-<p class="lede after">The test questions are sealed: no system has played them. <a href="{GITHUB}/blob/main/docs/results.md">All results and their limits</a></p>"""
+<p class="lede after">The test was opened once, for the finished model. <a href="{GITHUB}/blob/main/docs/results.md">All results and their limits</a></p>"""
 
 TRY = f"""<div class="try"><div>
 <h3>A small public archive, on your own machine.</h3>
